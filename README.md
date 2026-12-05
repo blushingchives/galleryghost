@@ -1,5 +1,7 @@
 # GalleryGhost
 
+![GalleryGhost — Your personal AR museum guide. A small ghost peeks from the corner of a picture frame.](devpost/galleryghost-banner.png)
+
 ## Run the museum in Lens Studio Preview
 
 The project was saved with **Lens Studio 5.25.1**. The judging demo runs locally without a backend or provider keys.
