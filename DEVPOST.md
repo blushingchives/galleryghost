@@ -1,59 +1,59 @@
-# AR Museum Guide
+# GalleryGhost
 
-A museum guide for SPECS that stands beside the art and points out the detail you came to see.
+## Try GalleryGhost
 
-[Run the museum in Lens Studio Preview](REPLACE_WITH_REPOSITORY_README_URL#run-the-museum-in-lens-studio-preview)
+[Run GalleryGhost in Lens Studio Preview](https://github.com/blushingchives/galleryghost/blob/main/README.md#run-the-museum-in-lens-studio-preview)
 
-## Why a museum guide belongs on glasses
+## Problem Statement
 
-Is the figure in Edvard Munch’s *The Scream* screaming, or hearing a scream? Ask the guide and it points out the hands pressed against the figure’s head while you hear how Munch described the scene.
+A museum audio guide can tell you to look at the hands in a painting. If you miss the detail it means, replaying the sentence leaves you with the same question. A human guide can see your hesitation, point to the spot, and let you ask, “Do you mean here?” That exchange is what I wanted to bring to a self-guided visit.
 
-I designed this for the visitor who would borrow a pair of glasses at the museum entrance the way they might borrow an audio guide. There are three stops and no prescribed order. You can spend the whole visit listening, ask just one question, or walk around in silence.
+Even starting a tour can take work. With a loaned audio device, you may have to find the exhibit number and figure out which buttons to press. A phone-based AR tour can ask you to find the right QR code, raise the camera, and hold it steady. For someone with a hand tremor, including some older visitors, that can make a simple stop frustrating. And when an experience keeps asking you to look through a phone, the AR can start to feel like a gimmick. I wanted to keep the visitor’s attention on the artwork.
 
-## A visit in three stops
+## Proposed Solution
 
-At *The Scream*, you can look closer at the figure’s hands or follow the curved bands of color in the sky. At Van Gogh’s *Wheat Field with Cypresses*, the guide can draw your eye to the trees or the wheat. Walk through the doorway to Michelangelo’s *David* and the same idea takes a different shape. A flat outline works on a print. A three-dimensional cue around the sling or the legs gives you a detail to follow as you walk around the sculpture.
+GalleryGhost is a guide for SPECS that a museum could lend out at the entrance. Each exhibit has a QR code next to its name. With the plaque placed in the visitor’s natural line of sight, looking toward the artwork brings the code into view and calls the guide over. There’s no phone to steady or scan button to press.
 
-Looking down brings up two independent switches. **Narration** plays the exhibit introduction. **Q&A** puts two questions beside the guide. Turning off narration leaves the questions available. With both switches off, the guide still finds your exhibit and moves into place. That makes it possible to change your mind halfway through a visit without going back to a menu.
+Stand in front of Edvard Munch’s *The Scream* and ask whether the figure is screaming. The guide points, a highlight appears around the head and hands, and you can see the gesture it’s describing as you listen. At Van Gogh’s *Wheat Field with Cypresses*, the guide can draw your eye to the trees or the wheat. Walk through the doorway to Michelangelo’s *David* and you can circle the cast while the guide describes its stance.
 
-## How the guide knows where you are
+The avatar gives you someone to turn to at each stop. Looking down reveals two independent switches. Turn on **Narration** for an automatic introduction, or leave it off and use **Q&A** when something catches your eye. The guide still moves between exhibits when both switches are off.
 
-Each exhibit has a QR code beside its name. Hold the plaque in view for about a second and the Lens selects it. In a small gallery, the nearest painting can easily be the wrong one. If two eligible plaques are visible, the Lens favors the one closest to the center of your view and uses distance to settle close calls. You can look past a painting two metres away to select one three metres away.
+## Technical Implementation
 
-Once the guide has found a plaque, it remembers its position for the visit. You can turn from the label to the painting or walk behind David and keep listening. An AR arc on the floor shows the five-metre horizontal boundary. Step outside it for a quarter of a second and the stop ends. Return and scan again to hear the introduction from the beginning. Looking at another eligible plaque for a second switches stops even where the two areas overlap.
+I used the **Devpost Learn skill pack** for the initial design and built GalleryGhost in **Lens Studio** with **Codex and the CLAD plugin**, connected through the **Lens Studio MCP**. Walking through the custom museum in **SPECS Interactive Preview** shaped much of the final design.
 
-On SPECS, the Lens uses camera frames, a QR decoder and the known size of the printed code to estimate its position. Five metres is the tour boundary. Actual reading distance depends on how many clear pixels the camera can see, the angle of the plaque and the light. Desktop Preview models recognition from the position and visible face of each simulated plaque. Preview can exercise the selection rules, while printed-code range still needs a test in a real gallery.
+**Finding and keeping a stop.** The device implementation decodes QR codes from camera frames and uses the known width of the printed code to estimate its position. Preview simulates that first sighting using the visible face of each plaque. An eligible code must stay selected for one second. If you’re two metres from one painting but looking directly at another three metres away, the second painting takes priority. Distance breaks close ties in viewing direction. Holding the new selection for a second switches the guide and interrupts the previous story.
 
-## Building a room the visitor can actually walk through
+Once the Lens recognizes a plaque, it remembers the position for that visit. A floor arc shows the five-metre horizontal boundary. You can walk behind *David* and keep listening even after the code goes out of view. Spending a quarter of a second outside the boundary ends the stop. Scanning the plaque again starts the story from the beginning. Five metres is the boundary used by the software. Reading the printed code at that distance also depends on lighting, angle, and camera resolution.
 
-The first build exposed a mistake immediately. The gallery walls ended at the edge of the glasses display. I had built the museum into the Lens, so it appeared to be something the visitor was wearing.
+**Spoken questions.** The intended experience lets you ask a question aloud while looking at a work. In the live prototype, Snap ASR supplies a transcript to the Lens. A local TypeScript filter checks whether the words sound like a question about the current exhibit. The Node.js backend receives accepted question text and exhibit context, asks Claude for an answer grounded in the supplied facts, and synthesizes the reply for playback. If you move on before the reply arrives, the Lens discards it. The desktop demo uses the preset flow described under [Limitations](#limitations).
 
-I used the SPECS Experience Builder with Lens Studio and built a custom Interactive Preview environment. The walls, bench, artworks, spotlights and plaques belong to that environment. The Lens adds the guide, controls, boundary and exhibit highlights. The two paintings are displayed at their original dimensions. David is a 2.3-metre study cast. In a museum the real room and collection would supply that first layer.
+## Challenges Faced
 
-The split also raised a practical question. From the far side of David, should you see the guide through the marble? A depth mesh of the gallery hides the guide behind the statue and walls in Preview. The device path uses a world mesh for occlusion. The look-down switches draw over nearby furniture so a bench can’t hide the controls. In Preview the guide takes one to two seconds to walk between stops when movement is needed.
+The first time I walked through the gallery in Preview, the walls stopped at the edge of the glasses display. My coding agent initially told me the museum could only be drawn as an AR projection. What made me question that answer was Lens Studio’s own *Sunlit Room*. Its furniture filled the whole view, while the Lens drew inside the glasses display. That was exactly the behavior I wanted.
 
-## What happens when you ask a question
+After more prompting and checking online resources, I got a project-local Interactive Preview environment working. The room, artwork, and printed plaques now belong to the simulated surroundings. The Lens supplies the guide and annotations. I could finally walk around *David* and check whether the statue hid the guide when I stepped behind it.
 
-The original design let visitors speak naturally. Snap’s speech recognition module (ASR) runs on SPECS, and desktop Lens Studio Preview cannot exercise that microphone flow. Since Preview is where the hackathon experience is judged, I kept the voice implementation in the project and built a second way to ask a question. Both lead back to the exhibit you are looking at. [Snap ASR documentation](https://developers.snap.com/spectacles/about-spectacles-features/apis/asr-module)
+Speech recognition took a similar round of investigation. My agent was confident the ASR integration would work. When speaking into the desktop microphone produced no question, I had to pin down where the module actually ran. The voice design called for testing on glasses, while the judges needed a tour they could try in Preview.
+
+## Limitations
+
+Snap’s automatic speech recognition module requires physical glasses. For the hackathon, each exhibit has two preset questions visitors can select beside the guide. The six answers and their visual cues are authored in advance. Together with the nine narration clips, they play locally without a backend or API key. The complete live voice flow still needs an end-to-end test on SPECS. [Snap ASR documentation](https://developers.snap.com/spectacles/about-spectacles-features/apis/asr-module)
 
 ```text
-Hackathon demo · Lens Studio Preview
-Pinch a question beside the guide
-  → Play its recorded answer and highlight the detail
+Live voice prototype
+Speak → Snap ASR → question filter in the Lens
+      → Node.js + Claude → server-generated speech → playback
 
-Live voice prototype · requires SPECS and a server
-Speak → Snap ASR returns a transcript to the Lens
-  → A local filter selects likely questions
-  → Node.js sends the question and exhibit context to Claude
-  → The server synthesizes speech and the Lens plays the reply
+Hackathon demo
+Select a question → play its bundled WAV and highlight the detail
 ```
 
-The demo includes nine narration clips and six answers, generated ahead of time with OpenAI’s text-to-speech model and the Ballad voice. They ship as WAV files. A judge can hear the same performance and see the same pointing cue without a microphone, server or API key.
+Voice quality mattered to me because you spend the whole visit with the same guide. A rushed answer can finish before you’ve found the detail it describes. I wanted a voice visitors could feel comfortable listening to, with enough time to follow a pointing gesture. I generated the demo WAVs ahead of time with OpenAI’s text-to-speech model using the Ballad voice, so I could listen to each line alongside the artwork.
 
-The live prototype addresses a different problem. Someone in a gallery might be speaking to a friend. A TypeScript filter checks the final transcript for question wording and exhibit context before sending text to our backend. The backend does not receive the visitor’s microphone recording. The filter can miss an indirect question or accept a remark meant for someone else. If the visitor moves on while a reply is being prepared, the Lens discards the late reply so the previous exhibit cannot interrupt the next one.
+## What's next for GalleryGhost
 
-## What I’d test in a museum
-
-The most useful change came from walking around David in Preview. Making visitors keep a QR code in view made sense to the detector and very little sense to someone looking at a sculpture. Remembering the plaque lets the visitor give their attention back to the work.
-
-The remaining tests need a venue and glasses. I’d start with two plaques in the same sightline, a glossy label under a spotlight, and a visitor circling David while another person asks a question nearby. Those cases would tell me where to mount the codes, how well the guide stays hidden behind the sculpture, and whether the speech filter can distinguish a visitor’s question in a busy room. The complete live voice path still needs an end-to-end hardware test.
+- **Cover larger exhibits.** A single plaque works for a small painting. A mural or a sculpture with several approaches may need multiple codes tied to the same work, or a boundary that follows its footprint. Walking between markers should feel like one continuous visit.
+- **Make live answers faster and better grounded.** The prototype gives Claude a short set of facts for each exhibit. I’d add retrieval-augmented generation (RAG) over curator-approved material, then measure the time from the end of a question to the first audible word. A well-sourced answer still feels awkward if the visitor has already moved on.
+- **Point to details visitors ask about.** Today the guide can point to hand-authored regions on paintings and volumes around parts of the statue. I’d like it to locate a detail from a visitor’s own question and place a visual cue there when it can identify the detail reliably.
+- **Make the avatar feel more like a guide.** I’d work on how it approaches a piece, turns toward a detail, and times its gesture with the spoken phrase. Those small movements matter when someone is trying to follow along.
