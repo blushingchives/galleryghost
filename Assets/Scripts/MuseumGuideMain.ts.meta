@@ -93,7 +93,7 @@
     - '// @input AssignableType_2 greatWave {"hint":"The Great Wave authored display"}'
     - '// @input AssignableType_3 wheatField {"hint":"Wheat Field authored display"}'
     - '// @input AssignableType_4 dinosaurView {"hint":"Persistent dinosaur spatial target and anatomical cues"}'
-    - '// @input AssignableType_5 greatWaveLabel {"hint":"Hokusai label"}'
+    - '// @input AssignableType_5 greatWaveLabel {"hint":"Munch label"}'
     - '// @input AssignableType_6 wheatFieldLabel {"hint":"Van Gogh label"}'
     - '// @input AssignableType_7 dinosaurLabel {"hint":"Dinosaur exhibit label"}'
     - '// @input AssignableType_8 guideMotion {"hint":"Guide motion on the authored guide wrapper"}'

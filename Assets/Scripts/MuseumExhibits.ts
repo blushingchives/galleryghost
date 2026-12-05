@@ -1,19 +1,17 @@
-// Immutable exhibit facts and calibrated texture coordinates, measured on the bundled Met images.
-export type DetailId = "mount_fuji" | "boat" | "wave_crest" | "cypresses" | "wheat_field" | "clouds" | "skull" | "ribs" | "tail";
+// Immutable exhibit facts and calibrated texture coordinates, measured on the bundled artwork images.
+export type DetailId = "scream_figure" | "scream_sky" | "cypresses" | "wheat_field" | "clouds" | "skull" | "ribs" | "tail";
 export interface Detail {label: string; description: string; rect?: {x: number; y: number; w: number; h: number}; outline?: [number, number][];}
 export interface Exhibit {id: string; title: string; artist: string; imageWidth: number; imageHeight: number; intro: string[]; details: Partial<{[id in DetailId]: Detail}>; recordedQuestion: {question: string; answer: string; pointTo: DetailId}; extraQuestion: {question: string; answer: string; pointTo: DetailId};}
 export const EXHIBITS: Exhibit[] = [
   {
-    id: "great_wave", title: "The Great Wave", artist: "Katsushika Hokusai", imageWidth: 1200, imageHeight: 820,
-    intro: ["Hokusai made this woodblock print for a series about Mount Fuji.", "Follow the curve of the wave down to the horizon.", "The little triangle you see in the distance is the mountain the series is named after."],
+    id: "great_wave", title: "The Scream", artist: "Edvard Munch", imageWidth: 960, imageHeight: 1192,
+    intro: ["Edvard Munch painted this version of The Scream in eighteen ninety-three.", "Follow the straight railing into the distance, then look up at the curves in the sky.", "Munch described sensing a scream pass through nature. Look at how those curves echo the shape of the figure."],
     details: {
-      mount_fuji: {label: "Mount Fuji", description: "The small triangular mountain in the distance, framed by the hollow under the wave.", rect: {x: .575, y: .637, w: .117, h: .09}},
-      boat: {label: "Boat", description: "One of the long, narrow boats near the foot of the wave.", rect: {x: .39, y: .74, w: .43, h: .22},
-        outline: [[.40,.75],[.44,.79],[.48,.833],[.57,.87],[.67,.885],[.73,.865],[.81,.875],[.79,.92],[.74,.955],[.65,.966],[.55,.944],[.475,.90],[.43,.835]]},
-      wave_crest: {label: "Wave crest", description: "The curling blue wave with pale fingers of foam.", rect: {x: .225, y: .11, w: .367, h: .329}}
+      scream_figure: {label: "Figure and hands", description: "The central figure with both hands against its head.", rect: {x: .43, y: .48, w: .19, h: .21}},
+      scream_sky: {label: "Sky", description: "The curved red and orange bands above the horizon.", rect: {x: .13, y: .065, w: .73, h: .21}}
     },
-    recordedQuestion: {question: "Where is Mount Fuji?", answer: "Look for the little triangular peak in the hollow beneath the wave. That is Mount Fuji.", pointTo: "mount_fuji"},
-    extraQuestion: {question: "Where are the boats?", answer: "Look beneath the breaking wave. The long, narrow boats sit low in the water, with their crews crouched as the waves rise around them.", pointTo: "boat"}
+    recordedQuestion: {question: "Is the figure screaming?", answer: "Look at the hands pressed against the sides of the head. The figure could be hearing a scream. Munch described sensing it pass through nature.", pointTo: "scream_figure"},
+    extraQuestion: {question: "Why does the sky look like it is moving?", answer: "Follow the red and orange bands above the horizon. They bend across the sky and echo the curves of the landscape and the figure.", pointTo: "scream_sky"}
   },
   {
     id: "wheat_field_with_cypresses", title: "Wheat Field with Cypresses", artist: "Vincent van Gogh", imageWidth: 1200, imageHeight: 955,

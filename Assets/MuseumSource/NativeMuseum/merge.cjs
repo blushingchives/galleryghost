@@ -68,6 +68,7 @@ const colors={GalleryWarmPlaster:0,GalleryLimestone:1,GalleryCharcoal:2,GalleryO
 const box=new T.BoxGeometry(1,1,1);
 for(const info of meshes){
  const o=objects.get(info.id); if(!belongs(o) || !o.enabled)continue;
+ if(o.name.startsWith('Hokusai')) continue;
  const ref=o.components.find(c=>c.type==='RenderMeshVisual')?.properties.mainMaterial;
  const slot=colors[ref?.split('/').pop().replace('.mat','')]??0;
  const hall = inFossilHall(o);
@@ -119,8 +120,17 @@ finishBox(222,-154,-1,55,12,2,2,true);
 finishBox(374,-154,-1,44,12,2,2,true);
 finishBox(300,50,5,100,5,3,2,true);
 const plane=new T.PlaneGeometry(1,1);
-for(const [name,w,h,slot] of [['GreatWaveRoot',38.1,38.1*820/1200,8],['WheatFieldRoot',93.4,93.4*955/1200,9]]){
- const m=world(sceneObjects.find(o=>o.name===name)).clone().multiply(new T.Matrix4().makeTranslation(0,0,.5)).multiply(new T.Matrix4().makeScale(w,h,1));
+const screamWidth = 73.5;
+const screamHeight = 91;
+// The adjacent vertical trim centers are at x = -200 and x = 0.
+const screamFrame = {x: -100, y: -10, z: -596};
+finishBox(screamFrame.x,screamFrame.y,screamFrame.z-1,screamWidth+8,screamHeight+8,2,2);
+finishBox(screamFrame.x,screamFrame.y,screamFrame.z-.3,screamWidth+3,screamHeight+3,1,6);
+for(const [name,w,h,slot] of [['GreatWaveRoot',screamWidth,screamHeight,8],['WheatFieldRoot',93.4,93.4*955/1200,9]]){
+ const pose=name==='GreatWaveRoot'
+  ? new T.Matrix4().makeTranslation(screamFrame.x,screamFrame.y,screamFrame.z)
+  : world(sceneObjects.find(o=>o.name===name)).clone();
+ const m=pose.multiply(new T.Matrix4().makeTranslation(0,0,.5)).multiply(new T.Matrix4().makeScale(w,h,1));
  const tex=Array.from(plane.attributes.uv.array,(x,i)=>i%2?1-x:x);
  append(plane.attributes.position.array,plane.attributes.normal.array,tex,plane.index.array,m,slot);
 }
@@ -170,7 +180,7 @@ append(davidP,davidN,davidUV,davidI,matrix,12);
 const plinth=new T.Matrix4().makeTranslation(davidX,-142.5,-300).multiply(new T.Matrix4().makeScale(135,35,110));
 append(box.attributes.position.array,box.attributes.normal.array,box.attributes.uv.array,box.index.array,plinth,2,true);
 const plaques = [
- { position: [-40,-37,-593.8], yaw: 0, size: [40,10], tile: 13 },
+ { position: [screamFrame.x,-67,-593.8], yaw: 0, size: [40,10], tile: 13 },
  { position: [383,-63,-510], yaw: -Math.PI/2, size: [48,12], tile: 14 },
  { position: [davidX-70,-100,-380], yaw: -Math.PI/2, size: [50,12.5], tile: 15 },
 ];

@@ -11,10 +11,10 @@ export class MuseumNarration {
     this.feedback.volume = .12;
     this.feedback.playbackMode = Audio.PlaybackMode.LowLatency;
     this.intros = {
-      great_wave: [requireAsset("../MuseumSource/museum-voice/media/great_wave-intro-01.wav") as AudioTrackAsset, requireAsset("../MuseumSource/museum-voice/media/great_wave-intro-02.wav") as AudioTrackAsset, requireAsset("../MuseumSource/museum-voice/media/great_wave-intro-03.wav") as AudioTrackAsset],
+      great_wave: [requireAsset("../MuseumSource/museum-voice/media/the_scream-intro-01.wav") as AudioTrackAsset, requireAsset("../MuseumSource/museum-voice/media/the_scream-intro-02.wav") as AudioTrackAsset, requireAsset("../MuseumSource/museum-voice/media/the_scream-intro-03.wav") as AudioTrackAsset],
       wheat_field_with_cypresses: [requireAsset("../MuseumSource/museum-voice/media/wheat_field_with_cypresses-intro-01.wav") as AudioTrackAsset, requireAsset("../MuseumSource/museum-voice/media/wheat_field_with_cypresses-intro-02.wav") as AudioTrackAsset, requireAsset("../MuseumSource/museum-voice/media/wheat_field_with_cypresses-intro-03.wav") as AudioTrackAsset]
     };
-    this.answers = {great_wave: requireAsset("../MuseumSource/museum-voice/media/great_wave-answer.wav") as AudioTrackAsset, wheat_field_with_cypresses: requireAsset("../MuseumSource/museum-voice/media/wheat_field_with_cypresses-answer.wav") as AudioTrackAsset};
+    this.answers = {great_wave: requireAsset("../MuseumSource/museum-voice/media/the_scream-answer.wav") as AudioTrackAsset, wheat_field_with_cypresses: requireAsset("../MuseumSource/museum-voice/media/wheat_field_with_cypresses-answer.wav") as AudioTrackAsset};
     Object.keys(additional).forEach(id => { this.intros[id] = additional[id].intros; this.answers[id] = additional[id].answer; });
     this.click = requireAsset("../GeneratedSFX/MuseumButtonClick.wav") as AudioTrackAsset;
     this.engaged = requireAsset("../GeneratedSFX/MuseumEngaged.wav") as AudioTrackAsset;
@@ -34,7 +34,7 @@ export class MuseumNarration {
   }
   public additionalAnswer(id: string): AudioTrackAsset | undefined {
     switch (id) {
-      case "great_wave": return requireAsset("../MuseumSource/museum-voice/media/great_wave-boats.wav") as AudioTrackAsset;
+      case "great_wave": return requireAsset("../MuseumSource/museum-voice/media/the_scream-sky.wav") as AudioTrackAsset;
       case "wheat_field_with_cypresses": return requireAsset("../MuseumSource/museum-voice/media/wheat_field-foreground.wav") as AudioTrackAsset;
       case "michelangelo_david": return requireAsset("../MuseumSource/museum-voice/media/david-stance.wav") as AudioTrackAsset;
     }

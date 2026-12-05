@@ -15,7 +15,7 @@ import {MuseumVoiceClient, Exchange} from "./MuseumVoiceClient";
 
 // QR centers in the custom museum, matching NativeMuseum/merge.cjs.
 const PREVIEW_QR_CENTERS: Record<string, [number, number, number]> = {
-  great_wave: [-20, -37, -593.8],
+  great_wave: [-80, -67, -593.8],
   wheat_field_with_cypresses: [383, -63, -486],
   michelangelo_david: [879, -100, -355],
 };
@@ -31,7 +31,7 @@ export class MuseumGuideMain extends BaseScriptComponent {
   @input @allowUndefined @hint("The Great Wave authored display") greatWave: MuseumArtworkView;
   @input @allowUndefined @hint("Wheat Field authored display") wheatField: MuseumArtworkView;
   @input @allowUndefined @hint("Persistent dinosaur spatial target and anatomical cues") dinosaurView: MuseumDinosaurView;
-  @input @allowUndefined @hint("Hokusai label") greatWaveLabel: MuseumExhibitLabelUI;
+  @input @allowUndefined @hint("Munch label") greatWaveLabel: MuseumExhibitLabelUI;
   @input @allowUndefined @hint("Van Gogh label") wheatFieldLabel: MuseumExhibitLabelUI;
   @input @allowUndefined @hint("Dinosaur exhibit label") dinosaurLabel: MuseumExhibitLabelUI;
   @input @allowUndefined @hint("Guide motion on the authored guide wrapper") guideMotion: MuseumGuideMotion;
@@ -301,10 +301,7 @@ export class MuseumGuideMain extends BaseScriptComponent {
       const track = this.narration.additionalAnswer(id);
       if (track) return {answer: extra.answer, target: extra.pointTo, track};
     }
-    if (id === "great_wave" && /\b(?:why|how)\b/.test(q) && /\b(?:small|tiny|perspective|far away)\b/.test(q) && this.perspectiveAudio) {
-      return {answer: "Hokusai makes Mount Fuji look small because it is far away, while the much larger wave is close to us.", target: "mount_fuji", track: this.perspectiveAudio};
-    }
-    const known = id === "great_wave" ? /^(?:where|which).+\b(?:fuji|mountain)\b/.test(q)
+    const known = id === "great_wave" ? /\b(?:figure|scream)\b/.test(q)
       : id === "wheat_field_with_cypresses" ? /^(?:where|which).+\b(?:cypresses|cypress|trees)\b/.test(q)
       : /^(?:where|which).+\b(?:sling|shoulder)\b/.test(q);
     return known || q === normalizeQuestion(exhibit.recordedQuestion.question)

@@ -39,7 +39,7 @@ test("fixed answers and WAVs work without credentials for all three exhibits", a
       assert.equal(wav.toString("ascii", 0, 4), "RIFF");
       assert.equal(wav.toString("ascii", 8, 12), "WAVE");
     }
-    const unavailable = await post("ask", {exhibitId: "great_wave", turnId: 2, mode: "live", question: "Where is Fuji?"});
+    const unavailable = await post("ask", {exhibitId: "great_wave", turnId: 2, mode: "live", question: "Is the figure screaming?"});
     assert.equal(unavailable.status, 503);
   });
 });
@@ -65,15 +65,15 @@ test("live speech is bound to a current answer and turn", async () => {
 });
 
 test("Claude request receives exhibit facts and validates the pointing target", async () => {
-  const request = {exhibitId: "great_wave", question: "Where is Fuji?", lastExchange: {exhibitId: "michelangelo_david", question: "How tall?", answer: "Five metres."}};
+  const request = {exhibitId: "great_wave", question: "Is the figure screaming?", lastExchange: {exhibitId: "michelangelo_david", question: "How tall?", answer: "Five metres."}};
   const reply = await claudeAnswer(request, exhibits.great_wave, config, async (_url, init) => {
     const body = JSON.parse(init.body), context = JSON.parse(body.messages[0].content);
     assert.equal(context.lastExchange, null);
-    assert.equal(context.title, "The Great Wave");
+    assert.equal(context.title, "The Scream");
     assert.equal(context.question, request.question);
-    return {ok: true, json: async () => ({content: [{type: "text", text: '{"answer":"Look beneath the wave.","pointTo":"tail"}'}]})};
+    return {ok: true, json: async () => ({content: [{type: "text", text: '{"answer":"Look at the hands.","pointTo":"tail"}'}]})};
   });
-  assert.deepEqual(reply, {answer: "Look beneath the wave.", pointTo: null});
+  assert.deepEqual(reply, {answer: "Look at the hands.", pointTo: null});
 });
 
 test("Lens filter accepts information requests and blocks obvious chatter", () => {

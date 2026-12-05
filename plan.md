@@ -14,11 +14,11 @@ Use the OpenAI Speech API at `POST https://api.openai.com/v1/audio/speech` with 
 
 | Filename | Spoken text |
 |---|---|
-| `great_wave-intro-01.wav` | Hokusai made this woodblock print for a series about Mount Fuji. |
-| `great_wave-intro-02.wav` | Follow the curve of the wave down to the horizon. |
-| `great_wave-intro-03.wav` | The little triangle you see in the distance is the mountain the series is named after. |
-| `great_wave-answer.wav` | Look for the little triangular peak in the hollow beneath the wave. That is Mount Fuji. |
-| `great_wave-boats.wav` | Look beneath the breaking wave. The long, narrow boats sit low in the water, with their crews crouched as the waves rise around them. |
+| `the_scream-intro-01.wav` | Edvard Munch painted this version of The Scream in eighteen ninety-three. |
+| `the_scream-intro-02.wav` | Follow the straight railing into the distance, then look up at the curves in the sky. |
+| `the_scream-intro-03.wav` | Munch described sensing a scream pass through nature. Look at how those curves echo the shape of the figure. |
+| `the_scream-answer.wav` | Look at the hands pressed against the sides of the head. The figure could be hearing a scream. Munch described sensing it pass through nature. |
+| `the_scream-sky.wav` | Follow the red and orange bands above the horizon. They bend across the sky and echo the curves of the landscape and the figure. |
 | `wheat_field_with_cypresses-intro-01.wav` | Look at the tall, dark trees on the right. They are cypresses. |
 | `wheat_field_with_cypresses-intro-02.wav` | Van Gogh painted this landscape outdoors in 1889. |
 | `wheat_field_with_cypresses-intro-03.wav` | He also sent his brother a drawing of the same view. |

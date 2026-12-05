@@ -4,11 +4,11 @@ const media = new URL("../Assets/MuseumSource/museum-voice/media/", import.meta.
 
 export const exhibits = {
   great_wave: {
-    title: "The Great Wave", artist: "Katsushika Hokusai",
-    facts: ["Japanese woodblock print, about 1830–32.", "It belongs to Thirty-six Views of Mount Fuji.", "The distant mountain looks small beside the wave."],
-    details: {mount_fuji: "Small triangular peak in the hollow beneath the wave.", boat: "Long narrow boat near the foot of the wave.", wave_crest: "Curling crest with pale foam."},
-    answer: "Look for the little triangular peak in the hollow beneath the wave. That is Mount Fuji.",
-    pointTo: "mount_fuji", recording: "great_wave-answer.wav",
+    title: "The Scream", artist: "Edvard Munch",
+    facts: ["This version was painted in 1893.", "Munch described sensing a scream pass through nature.", "The figure presses both hands against its head."],
+    details: {scream_figure: "The central figure and its hands.", scream_sky: "The red and orange bands above the horizon."},
+    answer: "Look at the hands pressed against the sides of the head. The figure could be hearing a scream. Munch described sensing it pass through nature.",
+    pointTo: "scream_figure", recording: "the_scream-answer.wav",
   },
   wheat_field_with_cypresses: {
     title: "Wheat Field with Cypresses", artist: "Vincent van Gogh",

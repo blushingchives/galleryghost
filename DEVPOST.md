@@ -6,13 +6,13 @@ A museum guide for SPECS that stands beside the art and points out the detail yo
 
 ## Why a museum guide belongs on glasses
 
-Look at Hokusai’s *The Great Wave*. The wave is easy to find. Mount Fuji is easy to miss. An audio guide can tell you the mountain is there, but you still have to work out which of those little white peaks it means. In this tour, ask about Fuji and the guide marks the mountain on the print while you listen.
+Is the figure in Edvard Munch’s *The Scream* screaming, or hearing a scream? Ask the guide and it points out the hands pressed against the figure’s head while you hear how Munch described the scene.
 
 I designed this for the visitor who would borrow a pair of glasses at the museum entrance the way they might borrow an audio guide. There are three stops and no prescribed order. You can spend the whole visit listening, ask just one question, or walk around in silence.
 
 ## A visit in three stops
 
-At *The Great Wave*, you can pick out Fuji or follow one of the long boats under the wave. At Van Gogh’s *Wheat Field with Cypresses*, the guide can draw your eye to the trees or the wheat. Walk through the doorway to Michelangelo’s *David* and the same idea takes a different shape. A flat outline works on a print. A three-dimensional cue around the sling or the legs gives you a detail to follow as you walk around the sculpture.
+At *The Scream*, you can look closer at the figure’s hands or follow the curved bands of color in the sky. At Van Gogh’s *Wheat Field with Cypresses*, the guide can draw your eye to the trees or the wheat. Walk through the doorway to Michelangelo’s *David* and the same idea takes a different shape. A flat outline works on a print. A three-dimensional cue around the sling or the legs gives you a detail to follow as you walk around the sculpture.
 
 Looking down brings up two independent switches. **Narration** plays the exhibit introduction. **Q&A** puts two questions beside the guide. Turning off narration leaves the questions available. With both switches off, the guide still finds your exhibit and moves into place. That makes it possible to change your mind halfway through a visit without going back to a menu.
 
@@ -28,7 +28,7 @@ On SPECS, the Lens uses camera frames, a QR decoder and the known size of the pr
 
 The first build exposed a mistake immediately. The gallery walls ended at the edge of the glasses display. I had built the museum into the Lens, so it appeared to be something the visitor was wearing.
 
-I used the SPECS Experience Builder with Lens Studio and built a custom Interactive Preview environment. The walls, bench, artworks, spotlights and plaques belong to that environment. The Lens adds the guide, controls, boundary and exhibit highlights. The two works on paper and canvas retain their original dimensions. David is a 2.3-metre study cast. In a museum the real room and collection would supply that first layer.
+I used the SPECS Experience Builder with Lens Studio and built a custom Interactive Preview environment. The walls, bench, artworks, spotlights and plaques belong to that environment. The Lens adds the guide, controls, boundary and exhibit highlights. The two paintings are displayed at their original dimensions. David is a 2.3-metre study cast. In a museum the real room and collection would supply that first layer.
 
 The split also raised a practical question. From the far side of David, should you see the guide through the marble? A depth mesh of the gallery hides the guide behind the statue and walls in Preview. The device path uses a world mesh for occlusion. The look-down switches draw over nearby furniture so a bench can’t hide the controls. In Preview the guide takes one to two seconds to walk between stops when movement is needed.
 

@@ -19,7 +19,6 @@ export class MuseumArtworkView extends BaseScriptComponent {
   private imageMesh: RenderMesh;
   private ringMesh: RenderMesh;
   private cueVisual: RenderMeshVisual;
-  private boatMesh?: RenderMesh;
   private outlineScale: vec3 | null = null;
   private pulseStartedAt = 0;
 
@@ -30,6 +29,7 @@ export class MuseumArtworkView extends BaseScriptComponent {
 
   private buildVisuals(): void {
     this.exhibit = EXHIBITS.find(e => e.id === this.exhibitId) || EXHIBITS[0];
+    if (this.exhibitId === "great_wave") this.widthCm = 73.5;
     this.heightCm = this.widthCm * this.exhibit.imageHeight / this.exhibit.imageWidth;
     if (!this.imageMaterial || !this.solidMaterial || !this.highlightRoot) {
       print("MuseumArtworkView: missing material or Highlight root on " + this.sceneObject.name);
@@ -37,7 +37,7 @@ export class MuseumArtworkView extends BaseScriptComponent {
     }
     const image = this.imageMaterial.clone();
     image.mainPass.baseTex = this.exhibitId === "great_wave"
-      ? requireAsset("../MuseumMedia/great_wave.jpg") as Texture
+      ? requireAsset("../MuseumMedia/the_scream.jpg") as Texture
       : requireAsset("../MuseumMedia/wheat_field_with_cypresses.jpg") as Texture;
     image.mainPass.baseColor = new vec4(1, 1, 1, 1);
     const frame = this.solidMaterial.clone();
@@ -51,8 +51,6 @@ export class MuseumArtworkView extends BaseScriptComponent {
       if (this.drawFrameBacking) this.visual("FrameBacking", this.simulationVisualRoot, this.quad(this.widthCm + 5, this.heightCm + 5), frame, -.6);
     }
     this.ringMesh = buildDetailRing();
-    const boat = this.exhibit.details.boat;
-    if (boat?.outline) this.boatMesh = this.buildContour(boat.outline, boat.rect);
     this.cueVisual = this.visual("CyanDetailOutline", this.highlightRoot, this.ringMesh, cyan, 0);
     this.highlightRoot.enabled = false;
     this.collider = this.sceneObject.createComponent("Physics.ColliderComponent");
@@ -89,7 +87,7 @@ export class MuseumArtworkView extends BaseScriptComponent {
     if (!detail) return;
     const r = detail.rect, transform = this.highlightRoot.getTransform();
     transform.setLocalPosition(this.detailLocalPosition(id));
-    const contour = id === "boat" ? this.boatMesh : undefined;
+    const contour = detail.outline ? this.buildContour(detail.outline, r) : undefined;
     if (this.cueVisual) this.cueVisual.mesh = contour || this.ringMesh;
     this.outlineScale = new vec3(this.widthCm * r.w * (contour ? 1 : 1.12),
       this.heightCm * r.h * (contour ? 1 : 1.15), 1);

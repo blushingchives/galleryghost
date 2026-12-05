@@ -515,7 +515,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -70.000000, y: -150.000000, z: 51.000000}
+    Position: {x: -85.000000, y: -150.000000, z: 51.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -4681,6 +4681,7 @@
     debugColliders: true
     webhookBase: true
     demoToken: true
+    enableLiveQuestions: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -4707,6 +4708,7 @@
       debugColliders: false
       webhookBase: ""
       demoToken: ""
+      enableLiveQuestions: false
   ScriptTypes:
     "":
       {}
@@ -5415,7 +5417,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -110.000000, y: -160.000000, z: -545.000000}
+    Position: {x: -185.000000, y: -160.000000, z: -545.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -8207,7 +8209,7 @@
   Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: -27.000000, z: 2.000000}
+    Position: {x: 0.000000, y: -57.000000, z: 2.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 0.330000, y: 0.330000, z: 0.330000}
     HasSegmentScaleCompensation: false
@@ -10666,7 +10668,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -40.000000, y: -10.000000, z: -596.000000}
+    Position: {x: -100.000000, y: -10.000000, z: -596.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
