@@ -2,24 +2,18 @@
 
 ## Run the museum in Lens Studio Preview
 
-The project was saved with **Lens Studio 5.25.1**. Use the desktop editor with its SPECS Preview and the Lens Studio MCP connection available to your coding agent. The judging demo runs locally. You can leave the optional Node.js backend stopped and both provider keys empty.
+The project was saved with **Lens Studio 5.25.1**. The judging demo runs locally without a backend or provider keys.
 
-1. Download or clone the complete project, extract it to a writable directory, and open **musguide.esproj** in Lens Studio. Keep the Assets and Packages folders alongside the project file. Wait for asset import and script compilation to finish.
+1. Download or clone the complete project, extract it to a writable directory, and open **galleryghost.esproj** in Lens Studio. Keep the Assets and Packages folders alongside the project file. Wait for asset import and script compilation to finish.
 2. Open the main **Preview** panel and choose **SPECS 27**. Use **Interactive** input. The museum is a project-local environment. If a grid or a furnished living room appears, the editor is using one of its stock environments.
-3. With the project open, give the following prompt to the coding agent connected to Lens Studio. This assigns the custom input using the path on your machine. The toolbar can continue showing a stock environment name.
+3. In the Preview panel, open the environment picker (it may show **Sunlit Room**). Choose **Import Scene from Lens Folder**, browse to `Assets/MuseumSource/NativeMuseum`, and select the **NativeMuseum** folder itself. It contains `scene.scn`. If the picker stays on the stock room after import, select the imported museum from the list.
 
-   > Load this project's Assets/MuseumSource/NativeMuseum folder as the main Lens Studio Preview panel's Interactive input. Use the source-assignment snippet in Assets/MuseumSource/Native-Interactive-Preview-Plan.md through ExecuteEditorCode, passing the absolute path of NativeMuseum as args.folder. Keep SPECS 27 selected. Read back the input path and confirm that Preview shows the museum.
+   **Backup if the import option is missing or the stock room persists.** With the project and Preview panel open, give your Lens Studio coding agent this prompt:
+
+   > Load `Assets/MuseumSource/NativeMuseum` as the Interactive Preview environment for GalleryGhost. Check that the museum appears behind the AR guide.
 
 4. Start or resume Preview and enable its audio. You should see a framed painting with the title and QR code together beneath it. The museum walls should extend beyond the guide’s display area. **Simulate Device Display** previews the optical appearance of the glasses. Switching it off helps inspect the authored colors.
 5. Focus the Preview panel. Use the Interactive camera controls (WASD to walk and right-drag to look around). Look down toward your feet. Turn on **Narration** and **Q&A** by pointing at each switch and left-clicking. A click in Preview stands in for a pinch on SPECS. Look up again. The switches are available whenever you look down.
-
-### Try the first stop
-
-Face the QR beside **The Scream** from inside five metres and hold it in view for one second. Listen for the engagement sound. When the guide arrives, select the question about the figure and look for the cue around its head and hands. If the guide moves silently, check the Narration switch and Preview audio. If there are no questions beside the guide, check the separate Q&A switch.
-
-Walk to **Wheat Field with Cypresses** and aim at its plaque to switch. Then go through the open doorway, face **David’s** plaque and select a question. Circle the sculpture while the answer plays. To replay an introduction, leave its floor boundary, return and acquire the plaque again.
-
-If the custom room disappears after changing Preview sources, repeat step 3. If a plaque doesn’t activate, approach from the printed side and bring the QR toward the center of the view. Speaking into the computer microphone will not activate the preset questions.
 
 ### Project references
 
