@@ -1,0 +1,56 @@
+﻿{
+    "preview_device":  "SPECS 27 stereo",
+    "packages":  [
+                     {
+                         "version":  "4.0.0",
+                         "name":  "Icons"
+                     },
+                     {
+                         "version":  "4.0.0",
+                         "name":  "InteractionKit"
+                     },
+                     {
+                         "version":  "4.0.0",
+                         "name":  "Motion"
+                     },
+                     {
+                         "version":  "4.0.0",
+                         "name":  "UIKit"
+                     }
+                 ],
+    "uikit_installed":  true,
+    "retries":  0,
+    "step":  "init",
+    "packages_installed":  [
+
+                           ],
+    "project_path":  "C:/Users/wenka/data/spectest1/musguide/musguide.esproj",
+    "device_tracking":  "World",
+    "deviations":  [
+                       {
+                           "code":  "signed_out",
+                           "detail":  "Specs sign-in false; AI asset generation and publishing require sign-in."
+                       },
+                       {
+                           "code":  "node_path",
+                           "detail":  "PATH node shim is unconfigured. Use C:/Users/wenka/AppData/Local/Author Software/nvm/installs/v24.22.0/node.exe directly."
+                       },
+                       {
+                           "code":  "blender_missing",
+                           "detail":  "No Blender CLI found on PATH or common Program Files location; voxel rigged-GLB backend unavailable."
+                       }
+                   ],
+    "errors":  [
+
+               ],
+    "fast3d_tool_available":  true,
+    "sik_installed":  true,
+    "blockers":  [
+
+                 ],
+    "node_path":  "C:/Users/wenka/AppData/Local/Author Software/nvm/installs/v24.22.0/node.exe",
+    "project_ready":  true,
+    "sik_prefab":  true,
+    "status":  "ok",
+    "is_authorized":  false
+}

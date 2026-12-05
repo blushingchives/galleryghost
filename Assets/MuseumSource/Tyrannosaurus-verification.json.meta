@@ -1,0 +1,16 @@
+- !<AssetImportMetadata/ae791523-51c6-43cc-adc6-edc13b624ca5>
+  ImportedAssetIds:
+    JsonAsset: !<reference> 47fbb7f8-b80a-4d24-9e60-c4c715b912fa
+  ImporterName: JsonAssetImporter
+  PrimaryAsset: !<reference> 47fbb7f8-b80a-4d24-9e60-c4c715b912fa
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    {}
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000

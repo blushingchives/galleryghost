@@ -1,0 +1,82 @@
+{
+  "step": "room-scripts",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Existing volume_off.png is unused by the current text-only Quiet button; the all-imported-icons check reports this pre-existing orphan. The active-icon subset passed with zero findings. UI was outside this script step's ownership.",
+    "Runtime validation is pending scene attachment and wiring; the scene worker owns final recompile and startup logs."
+  ],
+  "retries": 0,
+  "scripts": [
+    {
+      "path": "Assets/Scripts/MuseumArtworkView.ts",
+      "role": "Separates Preview image/backing geometry from persistent target/collider and calibrated detail outline; runtime visual children inherit parent layer.",
+      "new_inputs": [
+        {"name": "simulationVisualRoot", "type": "SceneObject", "optional": true},
+        {"name": "drawFrameBacking", "type": "boolean", "default": false}
+      ]
+    },
+    {
+      "path": "Assets/Scripts/MuseumGuideMotion.ts",
+      "role": "Uses authored stops and ordered route anchors, projecting interrupted walks onto the corridor before travelling forward or backwards. Stop rotations control idle facing beside adjacent walls.",
+      "new_inputs": [
+        {"name": "greatWaveStop", "type": "SceneObject", "optional": true},
+        {"name": "wheatFieldStop", "type": "SceneObject", "optional": true},
+        {"name": "routeWaypoints", "type": "SceneObject[]", "optional": true}
+      ]
+    },
+    {
+      "path": "Assets/Scripts/MuseumSimulationVisibility.ts",
+      "role": "Disables room and digital artwork surfaces on Awake; permits reveal only when DeviceInfoSystem.isEditor() is true. Physical devices cannot reveal simulation through public setSimulationVisible.",
+      "inputs": [
+        {"name": "sceneryRoot", "type": "SceneObject", "optional": true},
+        {"name": "greatWaveVisuals", "type": "SceneObject", "optional": true},
+        {"name": "wheatFieldVisuals", "type": "SceneObject", "optional": true},
+        {"name": "showInPreview", "type": "boolean", "default": true}
+      ],
+      "public_methods": ["setSimulationVisible(visible: boolean): void"],
+      "public_state": ["simulationVisible: boolean"]
+    }
+  ],
+  "wiring_manifest": {
+    "attach": [
+      {"root": "MuseumSimulationController", "create_root_if_missing": true, "script": "Assets/Scripts/MuseumSimulationVisibility.ts", "enabled": true, "must_not_parent_under": "SimulationScenery"}
+    ],
+    "wires": [
+      {"owner": "GreatWaveRoot/MuseumArtworkView", "input": "simulationVisualRoot", "target": "GreatWaveRoot/GreatWaveSimulationVisuals"},
+      {"owner": "WheatFieldRoot/MuseumArtworkView", "input": "simulationVisualRoot", "target": "WheatFieldRoot/WheatFieldSimulationVisuals"},
+      {"owner": "MuseumGuideRoot/MuseumGuideMotion", "input": "greatWaveStop", "target": "GreatWaveGuideStop"},
+      {"owner": "MuseumGuideRoot/MuseumGuideMotion", "input": "wheatFieldStop", "target": "WheatFieldGuideStop"},
+      {"owner": "MuseumGuideRoot/MuseumGuideMotion", "input": "routeWaypoints", "type": "SceneObject[]", "target": ["GuideRoute01", "GuideRoute02", "GuideRoute03"], "note": "Wire array with scene-graphql REFERENCE; preserve Hokusai-to-Van-Gogh order."},
+      {"owner": "MuseumSimulationController/MuseumSimulationVisibility", "input": "sceneryRoot", "target": "SimulationScenery"},
+      {"owner": "MuseumSimulationController/MuseumSimulationVisibility", "input": "greatWaveVisuals", "target": "GreatWaveRoot/GreatWaveSimulationVisuals"},
+      {"owner": "MuseumSimulationController/MuseumSimulationVisibility", "input": "wheatFieldVisuals", "target": "WheatFieldRoot/WheatFieldSimulationVisuals"}
+    ],
+    "explicit_defaults": [
+      {"owner": "GreatWaveRoot/MuseumArtworkView", "input": "widthCm", "value": 38.1},
+      {"owner": "WheatFieldRoot/MuseumArtworkView", "input": "widthCm", "value": 93.4},
+      {"owner": "GreatWaveRoot/MuseumArtworkView", "input": "drawFrameBacking", "value": false},
+      {"owner": "WheatFieldRoot/MuseumArtworkView", "input": "drawFrameBacking", "value": false},
+      {"owner": "MuseumSimulationController/MuseumSimulationVisibility", "input": "showInPreview", "value": true},
+      {"owner": "MuseumGuideMain", "input": "leaveDistanceCm", "value": 900, "note": "Room prototype permits manual selection from the entrance; engageDistanceCm remains 360."}
+    ],
+    "scene_safety": [
+      "SimulationScenery, GreatWaveSimulationVisuals and WheatFieldSimulationVisuals must be authored disabled to prevent first-frame device flash.",
+      "Simulation visual subtrees use scenery layer 2. Persistent target roots, colliders, highlight roots and guide remain enabled on layer 1.",
+      "Mount frames and mat geometry under each simulation visual root, with the full artwork image face at root-local z=0.",
+      "Keep guide stop anchors outside disabled simulation subtrees and parent them relative to their respective artwork mount/target root."
+    ]
+  },
+  "api_evidence": {
+    "device_editor_check": "Support/StudioLib.d.ts:15226 DeviceInfoSystem.isEditor(): boolean; global.deviceInfoSystem at 40165",
+    "layer_copy": "Support/StudioLib.d.ts:14619 SceneObject.layer: LayerSet",
+    "route_projection": "Support/StudioLib.d.ts:529 vec3.dot(vec: vec3): number"
+  },
+  "lifecycle_gate": "passed",
+  "verifier": {"files_scanned": 11, "errors": 0, "warnings": 0, "active_icons": ["play_arrow.png", "mic.png", "replay.png"]},
+  "recompile_status": "ok",
+  "recompile_evidence": "RecompileTypeScriptTool returned status succeeded against these unchanged files before quota interruption.",
+  "runtime_log_status": "pending_scene_wiring",
+  "main_and_narration_changed": false,
+  "detail_rectangles_changed": false
+}

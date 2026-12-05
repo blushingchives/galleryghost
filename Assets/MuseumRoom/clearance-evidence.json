@@ -1,0 +1,117 @@
+{
+  "benchAabbXZ": {
+    "min": [
+      -108,
+      -343.0042724609375
+    ],
+    "max": [
+      48,
+      -296.99566650390625
+    ]
+  },
+  "guideRouteXZ": [
+    [
+      -110,
+      -545
+    ],
+    [
+      -40,
+      -485
+    ],
+    [
+      100,
+      -420
+    ],
+    [
+      275,
+      -430
+    ],
+    [
+      340,
+      -430
+    ]
+  ],
+  "segments": [
+    {
+      "from": [
+        -110,
+        -545
+      ],
+      "to": [
+        -40,
+        -485
+      ],
+      "distanceCm": 141.9957275390625,
+      "closestCenter": [
+        -40,
+        -485
+      ]
+    },
+    {
+      "from": [
+        -40,
+        -485
+      ],
+      "to": [
+        100,
+        -420
+      ],
+      "distanceCm": 91.73360329188527,
+      "closestCenter": [
+        86.63005752803646,
+        -426.2074732905545
+      ]
+    },
+    {
+      "from": [
+        100,
+        -420
+      ],
+      "to": [
+        275,
+        -430
+      ],
+      "distanceCm": 92.91039801480535,
+      "closestCenter": [
+        100,
+        -420
+      ]
+    },
+    {
+      "from": [
+        275,
+        -430
+      ],
+      "to": [
+        340,
+        -430
+      ],
+      "distanceCm": 243.09927315821164,
+      "closestCenter": [
+        275,
+        -430
+      ]
+    }
+  ],
+  "guideMinimumCenterClearanceCm": 91.73360329188527,
+  "conservativeGuideRadiusCm": 32.5,
+  "guideSurfaceClearanceCm": 59.233603291885274,
+  "visitorEntranceToHokusai": {
+    "from": [
+      300,
+      -40
+    ],
+    "to": [
+      -40,
+      -596
+    ],
+    "distanceCm": 56.911981427383886,
+    "closestCenter": [
+      96.55332332080252,
+      -372.6951536283347
+    ],
+    "visitorRadiusCm": 25,
+    "surfaceClearanceCm": 31.911981427383886
+  },
+  "passed": true
+}

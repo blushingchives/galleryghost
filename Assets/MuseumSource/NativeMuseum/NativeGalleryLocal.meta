@@ -1,0 +1,16 @@
+- !<AssetImportMetadata/707e3234-110a-4a7e-a0a3-aee3bc07a57e>
+  ImportedAssetIds:
+    BinAsset: !<reference> befb38e6-f3b8-4e3a-b87b-a0becb701c50
+  ImporterName: BinAssetImporter
+  PrimaryAsset: !<reference> befb38e6-f3b8-4e3a-b87b-a0becb701c50
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    {}
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000

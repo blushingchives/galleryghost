@@ -1,0 +1,16 @@
+- !<AssetImportMetadata/62161737-c54e-4059-a32c-cbcf6b69c979>
+  ImportedAssetIds:
+    Pass: !<reference> a8dd0ae0-0ad3-4c31-8576-a549599171b1
+  ImporterName: PassImporter
+  PrimaryAsset: !<reference> a8dd0ae0-0ad3-4c31-8576-a549599171b1
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    {}
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000

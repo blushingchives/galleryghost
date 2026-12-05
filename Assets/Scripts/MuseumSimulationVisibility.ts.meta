@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/c6374b60-3083-4633-8428-2f97cd54259b>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 10c805d8-df63-4fae-89e2-600a054ab1c0
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 10c805d8-df63-4fae-89e2-600a054ab1c0
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 28720acc-8e41-4a8b-aac4-2a76e01bb857
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/28720acc-8e41-4a8b-aac4-2a76e01bb857>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: d66319e2-6199-4b16-bb9f-363afd1169cb
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    dinosaurVisuals: false
+    greatWaveVisuals: false
+    sceneryRoot: false
+    showInPreview: false
+    wheatFieldVisuals: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - sceneryRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      greatWaveVisuals: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      wheatFieldVisuals: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dinosaurVisuals: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      showInPreview: true
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject sceneryRoot {"hint":"Preview-only room shell, ceiling, bench and source frame geometry"}'
+    - '// @input SceneObject greatWaveVisuals {"hint":"Hokusai simulation image and mount; excludes the target and highlight"}'
+    - '// @input SceneObject wheatFieldVisuals {"hint":"Van Gogh simulation image and mount; excludes the target and highlight"}'
+    - '// @input SceneObject dinosaurVisuals {"hint":"Preview-only sourced dinosaur skeleton; persistent anchors and cues stay outside"}'
+    - '// @input bool showInPreview = true {"hint":"Show the simulated museum in Lens Studio Preview; physical devices always keep it hidden"}'

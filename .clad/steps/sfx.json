@@ -1,0 +1,27 @@
+﻿{
+    "step":  "sfx",
+    "deviations":  [
+
+                   ],
+    "errors":  [
+
+               ],
+    "retries":  0,
+    "status":  "ok",
+    "generated":  [
+                      {
+                          "duration":  0.07,
+                          "path":  "Assets/GeneratedSFX/MuseumButtonClick.wav",
+                          "channels":  1,
+                          "name":  "MuseumButtonClick",
+                          "sample_rate":  44100
+                      },
+                      {
+                          "duration":  0.22,
+                          "path":  "Assets/GeneratedSFX/MuseumEngaged.wav",
+                          "channels":  1,
+                          "name":  "MuseumEngaged",
+                          "sample_rate":  44100
+                      }
+                  ]
+}

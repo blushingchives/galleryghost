@@ -1,0 +1,113 @@
+- !<AssetImportMetadata/7af6d8b8-c6a8-485b-ae67-082672d1a24d>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> e22f6e98-728d-44db-baad-5ea7335f1c4e
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> e22f6e98-728d-44db-baad-5ea7335f1c4e
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> db637487-45c2-4252-83ce-e8ce89583a32
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/db637487-45c2-4252-83ce-e8ce89583a32>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: febb007e-aa6f-4301-9971-a18e49e7a9ed
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audioVolume: false
+    controls: false
+    debugColliders: false
+    demoToken: false
+    dinosaurLabel: false
+    dinosaurView: false
+    dwellSeconds: false
+    enableLiveQuestions: false
+    engageDistanceCm: false
+    feedbackAudio: false
+    greatWave: false
+    greatWaveLabel: false
+    guideMotion: false
+    narrationAudio: false
+    perspectiveAudio: false
+    trexAnswerAudio: false
+    trexIntro1Audio: false
+    trexIntro2Audio: false
+    trexIntro3Audio: false
+    viewCamera: false
+    webhookBase: false
+    wheatField: false
+    wheatFieldLabel: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - controls: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      viewCamera: !<reference.Camera> 00000000-0000-0000-0000-000000000000
+      greatWave: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      wheatField: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      dinosaurView: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      greatWaveLabel: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      wheatFieldLabel: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      dinosaurLabel: !<MappingBased.AssignableType_7> 00000000-0000-0000-0000-000000000000
+      guideMotion: !<MappingBased.AssignableType_8> 00000000-0000-0000-0000-000000000000
+      narrationAudio: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      feedbackAudio: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      perspectiveAudio: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      trexIntro1Audio: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      trexIntro2Audio: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      trexIntro3Audio: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      trexAnswerAudio: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      dwellSeconds: !<float> 2.000000
+      engageDistanceCm: !<float> 360.000000
+      audioVolume: 0.800000
+      debugColliders: false
+      webhookBase: ""
+      demoToken: ""
+      enableLiveQuestions: false
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input AssignableType_1 controls {"hint":"Visitor controls, wired by the scene bootstrap"}'
+    - '// @input Component.Camera viewCamera {"hint":"World tracked view camera"}'
+    - '// @input AssignableType_2 greatWave {"hint":"The Great Wave authored display"}'
+    - '// @input AssignableType_3 wheatField {"hint":"Wheat Field authored display"}'
+    - '// @input AssignableType_4 dinosaurView {"hint":"Persistent dinosaur spatial target and anatomical cues"}'
+    - '// @input AssignableType_5 greatWaveLabel {"hint":"Hokusai label"}'
+    - '// @input AssignableType_6 wheatFieldLabel {"hint":"Van Gogh label"}'
+    - '// @input AssignableType_7 dinosaurLabel {"hint":"Dinosaur exhibit label"}'
+    - '// @input AssignableType_8 guideMotion {"hint":"Guide motion on the authored guide wrapper"}'
+    - '// @input Component.AudioComponent narrationAudio {"hint":"Dedicated narration component"}'
+    - '// @input Component.AudioComponent feedbackAudio {"hint":"Dedicated quiet UI feedback component"}'
+    - '// @input Asset.AudioTrackAsset perspectiveAudio {"hint":"Optional locally recorded perspective answer"}'
+    - '// @input Asset.AudioTrackAsset trexIntro1Audio {"hint":"Tyrannosaurus introduction sentence one"}'
+    - '// @input Asset.AudioTrackAsset trexIntro2Audio {"hint":"Tyrannosaurus introduction sentence two"}'
+    - '// @input Asset.AudioTrackAsset trexIntro3Audio {"hint":"Tyrannosaurus introduction sentence three"}'
+    - '// @input Asset.AudioTrackAsset trexAnswerAudio {"hint":"Recorded tail-balance answer"}'
+    - '// @input float dwellSeconds = 1 {"hint":"Continuous head direction dwell before engaging, in seconds"}'
+    - '// @input float engageDistanceCm = 500 {"hint":"Maximum distance to engage an artwork, centimetres"}'
+    - '// @input float audioVolume = 0.8 {"hint":"Narration and answer volume"}'
+    - '// @input bool debugColliders {"hint":"Show artwork collision geometry for authoring"}'
+    - '// @input string webhookBase {"hint":"Museum backend HTTPS base, for example https://tour.example.com/webhook/"}'
+    - '// @input string demoToken {"hint":"Only the demo header token; never a provider API key"}'
+    - '// @input bool enableLiveQuestions {"hint":"Enable experimental hands-free ASR and live answers instead of preset question buttons"}'

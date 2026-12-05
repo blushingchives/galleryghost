@@ -1,0 +1,65 @@
+- !<AssetImportMetadata/803d4f9d-3340-4c6f-a573-3ac0adc462f2>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 0d90f551-dc7a-4046-9a64-6d37719a2418
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 0d90f551-dc7a-4046-9a64-6d37719a2418
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 007c8779-515b-4dc5-a8a6-314bb4bc7b38
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/007c8779-515b-4dc5-a8a6-314bb4bc7b38>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: ae2e8729-38c8-4702-953c-bfaa697be95d
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    drawFrameBacking: false
+    exhibitId: false
+    highlightRoot: false
+    imageMaterial: false
+    simulationVisualRoot: false
+    solidMaterial: false
+    widthCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - exhibitId: great_wave
+      widthCm: !<float> 150.000000
+      imageMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      solidMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      highlightRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      simulationVisualRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      drawFrameBacking: false
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input string exhibitId = "great_wave" {"hint":"Exhibit data key"}'
+    - '// @input float widthCm = 38.1 {"hint":"Displayed artwork width in centimetres; preserves original aspect"}'
+    - '// @input Asset.Material imageMaterial {"hint":"Unlit image material with texture enabled"}'
+    - '// @input Asset.Material solidMaterial {"hint":"Unlit solid material for frame and outline"}'
+    - '// @input SceneObject highlightRoot {"hint":"Authored local highlight root"}'
+    - '// @input SceneObject simulationVisualRoot {"hint":"Preview-only artwork face parent; target and cue remain outside this subtree"}'
+    - '// @input bool drawFrameBacking {"hint":"Legacy flat backing; disable when an authored physical frame surrounds the image"}'

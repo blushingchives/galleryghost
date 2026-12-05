@@ -1,0 +1,44 @@
+{
+  "step": "audit-static",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Audit scoped to the approved room extension; existing UI/audio/provider behavior was reviewed but not redesigned.",
+    "Existing unused volume_off icon is a prior UI deviation; no new icon or audio assets were required.",
+    "Authored scene bindings, disabled simulation roots, physical-device behavior, frame geometry and route clearance require runtime/scene verification by the scene step."
+  ],
+  "retries": 0,
+  "issues": [],
+  "checks": {
+    "requireAsset_paths": "all literal paths resolve",
+    "ui_purity": "Room extension creates no UI surfaces and imports no UIKit; existing UIKitHelpers is an intentional shared UI module.",
+    "theme_private_writes": "none",
+    "module_sizes": "11 scripts; maximum 380 lines",
+    "simulation_split": "OriginalImage and optional FrameBacking use simulationVisualRoot; collider/ray projection remain on persistent artwork root and GoldDetailOutline remains under highlightRoot.",
+    "simulation_gate": "onAwake disables all three simulation roots; setSimulationVisible permits reveal only with global.deviceInfoSystem.isEditor().",
+    "layer_copy": "Runtime visual child.layer copies its parent.layer.",
+    "image_proportions": "heightCm = widthCm * exhibit.imageHeight / exhibit.imageWidth; calibrated six UV rectangles unchanged.",
+    "guide_routing": "Stop and route positions/rotations read from authored SceneObject references. Forward and reverse paths use nearest segment projection; no fixed world route remains.",
+    "tour_state": "Main retains sentence cursor, monotonically increasing turn invalidation, and exhibit/token checks before accepting answer/audio. Narration generation guard remains intact."
+  },
+  "expected_geometry": {
+    "great_wave": {
+      "image_width_cm": 38.1,
+      "image_height_cm": 26.035,
+      "fuji_local_center_cm": {
+        "x": 5.086349999999999,
+        "y": -4.73837,
+        "z": 0.7
+      },
+      "fuji_outline_cm": {
+        "x": 4.992624,
+        "y": 2.6946225
+      }
+    },
+    "wheat_field": {
+      "image_width_cm": 93.4,
+      "image_height_cm": 74.33083333333333
+    }
+  },
+  "runtime_log_status": "not_run_static_only"
+}

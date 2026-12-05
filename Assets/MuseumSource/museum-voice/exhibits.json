@@ -1,0 +1,118 @@
+{
+  "great_wave": {
+    "title": "The Great Wave",
+    "artist": "Katsushika Hokusai",
+    "source": "https://www.metmuseum.org/art/collection/search/39799",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/39799/140190/main-image",
+    "notes": [
+      "This Japanese woodblock print dates to about 1830–32. It is printed in ink and colour on paper.",
+      "It belongs to Hokusai’s series Thirty-six Views of Mount Fuji.",
+      "Hokusai makes the mountain look tiny by setting its distant triangular peak against the much larger wave in front.",
+      "The wave curls above the boats. The pale tips of its crest break into foam."
+    ],
+    "details": {
+      "mount_fuji": "The small triangular mountain in the distance, framed by the hollow under the wave.",
+      "boat": "One of the long, narrow boats near the foot of the wave.",
+      "wave_crest": "The curling blue wave with pale fingers of foam."
+    },
+    "intro": [
+      "Hokusai made this woodblock print for a series about Mount Fuji.",
+      "Follow the curve of the wave down to the horizon.",
+      "The little triangle you see in the distance is the mountain the series is named after."
+    ],
+    "recordedQuestion": {
+      "question": "Where is Mount Fuji?",
+      "answer": "Look for the little triangular peak in the hollow beneath the wave. That is Mount Fuji.",
+      "pointTo": "mount_fuji"
+    }
+  },
+  "wheat_field_with_cypresses": {
+    "title": "Wheat Field with Cypresses",
+    "artist": "Vincent van Gogh",
+    "source": "https://www.metmuseum.org/art/collection/search/436535",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/436535/2383011/main-image",
+    "notes": [
+      "Van Gogh painted this landscape in oil on canvas in 1889 in Saint-Rémy.",
+      "He worked outdoors for this version. The paint is thickly applied, a technique called impasto.",
+      "He sent his brother a drawing of this composition in July and made two more painted versions in September.",
+      "The tall cypresses rise on the right. The golden wheat is in front and swirling clouds fill the sky."
+    ],
+    "details": {
+      "cypresses": "The tall, dark trees at the right of the painting.",
+      "wheat_field": "The golden field across the foreground.",
+      "clouds": "The broad, winding shapes in the sky above the hills."
+    },
+    "intro": [
+      "Look at the tall, dark trees on the right. They are cypresses.",
+      "Van Gogh painted this landscape outdoors in 1889.",
+      "He also sent his brother a drawing of the same view."
+    ],
+    "recordedQuestion": {
+      "question": "Which trees are the cypresses?",
+      "answer": "The cypresses are the tall, dark trees on the right. Follow their pointed tops into the sky.",
+      "pointTo": "cypresses"
+    }
+  },
+  "tyrannosaurus": {
+    "title": "Tyrannosaurus rex",
+    "artist": "Natural history exhibit",
+    "source": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html",
+    "sources": [
+      "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html",
+      "https://www.nms.ac.uk/discover-catalogue/tyrannosaurus-rex"
+    ],
+    "notes": [
+      "Tyrannosaurus rex was a carnivorous dinosaur that moved on two legs.",
+      "It lived in North America during the Late Cretaceous, about 68 to 66 million years ago.",
+      "Adults typically reached about 12 metres in length. Size varied between individuals.",
+      "The long tail helped balance its large head and body.",
+      "The exhibit is a static digital reproduction of a skeleton, uniformly scaled to 12 metres long."
+    ],
+    "details": {
+      "skull": "The large skull at the front of the skeleton, with its jaws and teeth.",
+      "ribs": "The curved ribs below the spine, enclosing the chest.",
+      "tail": "The long chain of vertebrae extending behind the hips, which helped balance the animal."
+    },
+    "intro": [
+      "This is Tyrannosaurus rex, one of the largest meat-eating dinosaurs.",
+      "An adult could reach about twelve metres from its head to the tip of its tail.",
+      "Look at the huge skull, the deep rib cage, and the long tail that helped balance its body."
+    ],
+    "recordedQuestion": {
+      "question": "Why is its tail so long?",
+      "answer": "Its long, powerful tail helped balance its large head and body as it moved on two legs.",
+      "pointTo": "tail"
+    }
+  },
+  "trex_skeleton": {
+    "title": "Tyrannosaurus rex",
+    "artist": "Natural history exhibit",
+    "source": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html",
+    "sources": [
+      "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html",
+      "https://www.nms.ac.uk/discover-catalogue/tyrannosaurus-rex"
+    ],
+    "notes": [
+      "Tyrannosaurus rex was a carnivorous dinosaur that moved on two legs.",
+      "It lived in North America during the Late Cretaceous, about 68 to 66 million years ago.",
+      "Adults typically reached about 12 metres in length. Size varied between individuals.",
+      "The long tail helped balance its large head and body.",
+      "The exhibit is a static digital reproduction of a skeleton, uniformly scaled to 12 metres long."
+    ],
+    "details": {
+      "skull": "The large skull at the front of the skeleton, with its jaws and teeth.",
+      "ribs": "The curved ribs below the spine, enclosing the chest.",
+      "tail": "The long chain of vertebrae extending behind the hips, which helped balance the animal."
+    },
+    "intro": [
+      "This is Tyrannosaurus rex, one of the largest meat-eating dinosaurs.",
+      "An adult could reach about twelve metres from its head to the tip of its tail.",
+      "Look at the huge skull, the deep rib cage, and the long tail that helped balance its body."
+    ],
+    "recordedQuestion": {
+      "question": "Why is its tail so long?",
+      "answer": "Its long, powerful tail helped balance its large head and body as it moved on two legs.",
+      "pointTo": "tail"
+    }
+  }
+}

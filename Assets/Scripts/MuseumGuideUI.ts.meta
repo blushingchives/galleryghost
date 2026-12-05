@@ -1,0 +1,47 @@
+- !<AssetImportMetadata/6df73e90-c546-4194-968d-7decf5a6329c>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 276a3077-50eb-4caf-93a6-14426e289edb
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 276a3077-50eb-4caf-93a6-14426e289edb
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> c6b00b68-c197-4de9-b899-837724859885
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/c6b00b68-c197-4de9-b899-837724859885>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 0d94cc26-844c-4d88-affb-f87aaa885f1d
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    panelWidthCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - panelWidthCm: !<float> 48.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input float panelWidthCm = 48 {"hint":"Maximum width of the floor controls, centimeters"}'

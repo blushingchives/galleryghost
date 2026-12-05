@@ -1,0 +1,32 @@
+﻿{
+    "step":  "mesh",
+    "deviations":  [
+                       "User-selected built-in Sunlit Room replaces downloaded gallery for local demo.",
+                       "Quaternius has Idle and Walk; fixed arm pose substitutes for absent Point clip as explicitly permitted by plan."
+                   ],
+    "environment":  {
+                        "name":  "Sunlit Room",
+                        "backend":  "built_in_preview"
+                    },
+    "errors":  [
+
+               ],
+    "retries":  0,
+    "status":  "ok",
+    "meshes":  [
+                   {
+                       "source":  "Quaternius Suit_Male CC0",
+                       "path":  "Assets/MuseumMedia/MuseumGuide.gltf",
+                       "needs_measured_placement":  true,
+                       "backend":  "sourced",
+                       "clips":  [
+                                     "Idle",
+                                     "Walk"
+                                 ],
+                       "name":  "MuseumGuide",
+                       "backend_reason":  "user_requested_free_guide",
+                       "aabb_cm":  null,
+                       "animation_available":  true
+                   }
+               ]
+}

@@ -1,0 +1,49 @@
+const model = pluginSystem.findInterface(Editor.Model.IModel);
+const scene = model.project.scene;
+const all: Editor.Model.SceneObject[] = [];
+function walk(o: Editor.Model.SceneObject) { all.push(o); o.children.forEach(walk); }
+scene.rootSceneObjects.forEach(walk);
+function find(name: string) { const o=all.find(x=>x.name===name); if(!o)throw new Error('Missing '+name); return o; }
+function pose(o: Editor.Model.SceneObject,p: number[],s=[1,1,1],r=[0,0,0]) {
+  o.localTransform.position=new vec3(p[0],p[1],p[2]);
+  o.localTransform.scale=new vec3(s[0],s[1],s[2]);
+  o.localTransform.rotation=new vec3(r[0],r[1],r[2]);
+}
+function layer(o: Editor.Model.SceneObject,mask: number) { o.layers=Editor.Model.LayerSet.fromMask(mask); o.children.forEach(c=>layer(c,mask)); }
+const sim=find('SimulationScenery'); sim.enabled=false; layer(sim,2);
+const gw=find('GreatWaveRoot'), wf=find('WheatFieldRoot');
+pose(gw,[-40,-10,-596]); pose(wf,[396,-10,-320],[1,1,1],[0,-90,0]);
+const hs=find('GreatWaveSimulationVisuals'),vs=find('WheatFieldSimulationVisuals');
+hs.enabled=false;vs.enabled=false;layer(hs,2);layer(vs,2);
+// Keep source oak geometry, using each original box-shaped surround as four open edge bars.
+// This permits a recessed picture rather than placing it behind a solid front slab.
+const small=find('063-framed-canvas'),large=find('062-framed-canvas-large');
+function surround(source: Editor.Model.SceneObject,parent: Editor.Model.SceneObject,name: string,w: number,h: number,border: number,depth: number,centerZ: number,sourceHalfY: number) {
+  const prototype=source.children.find(c=>c.name.endsWith('/0'));
+  if(!prototype)throw new Error('Source frame leaf missing');
+  source.children.filter(c=>!c.isSame(prototype)).forEach(c=>c.destroy());
+  source.setParent(parent); source.name=name; pose(source,[0,0,0]);
+  const bars=[
+    {name:'Top',p:[0,(h-border)/2,centerZ],d:[w,border,depth]},
+    {name:'Bottom',p:[0,-(h-border)/2,centerZ],d:[w,border,depth]},
+    {name:'Left',p:[-(w-border)/2,0,centerZ],d:[border,h-2*border,depth]},
+    {name:'Right',p:[(w-border)/2,0,centerZ],d:[border,h-2*border,depth]}
+  ];
+  bars.forEach((b,i)=>{
+    const bar=i===0?prototype:prototype.copy();
+    if(i!==0)source.addChildAt(bar);
+    bar.name=name+'_'+b.name;
+    pose(bar,b.p,[b.d[0]/2,b.d[1]/(2*sourceHalfY),b.d[2]/.133306]);
+    layer(bar,2);
+  });
+  layer(source,2);
+}
+surround(small,hs,'HokusaiSourceFrame063',52.1,40.035,2,3,-.8,.777825);
+surround(large,vs,'VanGoghSourceFrame062',103.4,84.33,4,6,-.5,.749962);
+const hl=find('GreatWaveLabel'),vl=find('WheatFieldLabel');
+hl.setParent(gw);pose(hl,[0,-27,2],[.33,.33,.33]);
+vl.setParent(wf);pose(vl,[0,-53,3],[.5,.5,.5]);
+layer(hl,1);layer(vl,1);
+pose(find('MuseumGuideRoot'),[-110,-160,-545]);
+model.project.save();
+return {staged:true,sourceFrames:[small.id.toString(),large.id.toString()],physicalImageWidths:[38.1,93.4],simulationSavedDisabled:[sim.enabled,hs.enabled,vs.enabled]};

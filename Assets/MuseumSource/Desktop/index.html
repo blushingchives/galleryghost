@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Museum walkthrough</title>
+<style>
+body{margin:0;background:#302d27;color:#fff;font:15px system-ui}canvas{display:block}nav{position:fixed;top:18px;left:18px;display:flex;gap:8px;align-items:center;background:#252821e8;padding:12px;border-radius:8px}button{padding:8px 13px;border:1px solid #999;background:#eee;color:#242821;border-radius:4px;cursor:pointer}#status{position:fixed;bottom:16px;left:18px;background:#252821df;padding:10px;border-radius:5px}#display{position:fixed;left:28%;top:16%;width:44%;height:68%;border:1px solid #ffffff60;pointer-events:none}#caption{position:fixed;bottom:22%;width:36%;left:32%;text-align:center;background:#15251ee8;padding:10px;box-sizing:border-box}label{white-space:nowrap}
+</style>
+<nav><button data-view="entry">Entrance</button><button data-view="wave">Hokusai</button><button data-view="wheat">Van Gogh</button><button data-view="rex">T. rex</button><label><input id="ar" type="checkbox" checked> Guide cue</label></nav>
+<div id="display"></div><div id="caption">Look at Mount Fuji beneath the wave.</div>
+<div id="status">Loading museum…</div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="./walkthrough.js"></script>
+</html>

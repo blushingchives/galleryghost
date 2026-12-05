@@ -1,0 +1,39 @@
+{
+  "step": "plan-assets",
+  "status": "ok",
+  "errors": [],
+  "deviations": ["Lens Studio is signed out: AI-generated models, images and RSG tokens are unavailable until sign-in. Use the requested sourced public-domain artwork and reusable CC0 models; n8n remains the external AI provider route.", "No background music: this is a spoken museum guide and quiet browsing utility; preserve speech clarity."],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {"style": "naturalistic, clean", "palette": "warm white, charcoal, muted gold, deep blue", "mood": "calm, attentive"},
+  "assets": [
+    {"type":"mesh","name":"MuseumGallery","path":"Assets/GeneratedMeshes/MuseumGallery.glb","description":"One reusable gallery room with clean pale walls, open visitor floor space and two artwork display locations; retain source geometry and neutral materials for clear viewing of the original museum images.","animate":"no","rest":"upright","target_size_cm":{"x":800,"y":320,"z":800},"source":"https://3dassets.dev/assets/art-gallery-and-exhibition-rooms-two-roo-1bc77295-starter-scene","acquisition":"reuse_requested_CC0_asset","fallback":"User explicitly permits the built-in Sunlit Room if importing the gallery is unavailable; do not silently substitute generated geometry."},
+    {"type":"mesh","name":"MuseumGuide","path":"Assets/GeneratedMeshes/MuseumGuide.glb","description":"Reusable adult human guide character standing upright, with an unobtrusive neutral outfit and clearly readable arms; preserve source rig for idle and walking, with a fixed pointing pose identifying artwork details.","animate":"yes","rest":"upright","target_size_cm":{"x":65,"y":170,"z":45},"source":"https://quaternius.com/packs/ultimatedanimatedcharacter","acquisition":"reuse_requested_free_character","required_motion":["idle","walk","point"],"fallback":"The plan permits a fixed pointing pose plus the artwork ring; report unavailable animation clips explicitly."},
+    {"type":"sfx","name":"MuseumButtonClick","description":"Soft short UI click, 0.07 seconds, quiet attack and decay, unobtrusive under spoken narration."},
+    {"type":"sfx","name":"MuseumEngaged","description":"Gentle non-pitched confirmation swell, 0.22 seconds, signalling completion of artwork dwell without masking speech."},
+    {"type":"icon","name":"play_arrow","description":"Guide me, Hear the story, and Continue tour"},
+    {"type":"icon","name":"mic","description":"Ask a question and Listening status"},
+    {"type":"icon","name":"replay","description":"Replay introduction on revisit"},
+    {"type":"icon","name":"volume_off","description":"Browse quietly tour mode"},
+    {"type":"ui","name":"MuseumGuideUI","path":"Assets/Scripts/MuseumGuideUI.ts","description":"UIKit visitor controls, captions and speech status in a movable frame; passive view emitting intents; conditional controls follow tour state.","elements":[
+      {"element":"dialog","name":"welcome","container":"frame","description":"Entry mode choice shown once","labels":["AR Museum Guide","Guide me","Browse quietly"]},
+      {"element":"hud-panel","name":"conversation","container":"frame","description":"Current artwork, listening transcript or answer, tour progress, and availability status","labels":["Wheat Field with Cypresses","Vincent van Gogh","Listening…","Look for the little triangular peak in the hollow beneath the wave. That is Mount Fuji.","Live questions need a configured connection."]},
+      {"element":"button-row","name":"tourControls","container":"frame","description":"Conditional question and playback actions","labels":["Ask","Hear the story","Continue tour","Ask again","Replay"]},
+      {"element":"button-row","name":"recordedQuestion","container":"frame","description":"Offline rehearsable question for each selected exhibit","labels":["Where is Mount Fuji?","Which trees are the cypresses?"]}
+    ]},
+    {"type":"ui","name":"MuseumExhibitLabelUI","path":"Assets/Scripts/MuseumExhibitLabelUI.ts","description":"Reusable UIKit title/artist label beside each frame with a small dwell progress ring and optional detail name; no tap button required.","elements":[{"element":"hud-panel","name":"artworkLabel","container":"backplate","description":"One instance per artwork; ring fills during approximately two seconds of head-direction dwell","labels":["Wheat Field with Cypresses","Vincent van Gogh","Mount Fuji","Look here to explore"]}]}
+  ],
+  "source_assets": [
+    {"type":"texture","name":"GreatWave","path":"Assets/Museum/Art/GreatWave.jpg","source":"https://collectionapi.metmuseum.org/api/collection/v1/iiif/39799/140190/main-image","credit":"The Metropolitan Museum of Art, public domain","preserve_aspect_ratio":true},
+    {"type":"texture","name":"WheatFieldWithCypresses","path":"Assets/Museum/Art/WheatFieldWithCypresses.jpg","source":"https://collectionapi.metmuseum.org/api/collection/v1/iiif/436535/2383011/main-image","credit":"The Metropolitan Museum of Art, public domain","preserve_aspect_ratio":true},
+    {"type":"narration","name":"MuseumNarration","path":"Assets/Museum/Audio/","description":"Eight local WAV clips: three introduction sentences and one recorded answer for each exhibit; synthesize exact appendix scripts with local Windows voice, 24 kHz mono."},
+    {"type":"workflow","name":"MuseumVoiceBackend","path":"Assets/Museum/Backend/","description":"Extract plan starter source into two n8n import files, exhibit data and timing client; no provider keys in Lens."}
+  ],
+  "external_dependencies": [
+    "Download/import the two original Met images and record actual aspect ratios before placing highlights.",
+    "Import requested CC0 gallery or use the explicitly permitted built-in Sunlit Room; import free Quaternius character, record license and actual clip names.",
+    "n8n HTTPS webhook base and X-Museum-Demo token are not supplied. Build configurable disconnected mode plus working local recorded questions; live Q&A verification requires these settings and Google credential in n8n.",
+    "Snap ASR requires network and microphone permission; verify installed API declarations, do not require Remote Service Gateway tokens.",
+    "Provider model identifiers in the plan require verification against provider documentation before a live request."
+  ]
+}

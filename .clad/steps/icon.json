@@ -1,0 +1,33 @@
+﻿{
+    "step":  "icon",
+    "deviations":  [
+
+                   ],
+    "errors":  [
+
+               ],
+    "retries":  0,
+    "status":  "ok",
+    "imported":  [
+                     {
+                         "path":  "Assets/Icons/play_arrow.png",
+                         "name":  "play_arrow",
+                         "assetId":  "ec91589e-dab2-4f08-9443-f1c0e47eae7b"
+                     },
+                     {
+                         "path":  "Assets/Icons/mic.png",
+                         "name":  "mic",
+                         "assetId":  "10fecd67-d8d1-48fd-badf-f49ef7546eb2"
+                     },
+                     {
+                         "path":  "Assets/Icons/replay.png",
+                         "name":  "replay",
+                         "assetId":  "536d509c-fb4d-4e4a-82e2-7f69d440025d"
+                     },
+                     {
+                         "path":  "Assets/Icons/volume_off.png",
+                         "name":  "volume_off",
+                         "assetId":  "252172d5-8126-4854-80a1-1baf61772d9e"
+                     }
+                 ]
+}

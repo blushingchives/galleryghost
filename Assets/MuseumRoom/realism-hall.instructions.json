@@ -1,0 +1,2151 @@
+{
+  "create": [
+    {
+      "id": "$temp:hall",
+      "name": "NaturalHistoryHall",
+      "parentId": "@sceneObject:SimulationScenery",
+      "layers": 2,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "$temp:HallLimestoneFloor",
+      "name": "HallLimestoneFloor",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -163,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1800,
+          6,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryLimestone.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallRearWall",
+      "name": "HallRearWall",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          140,
+          -810
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1820,
+          600,
+          20
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryWarmPlaster.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallFrontWall",
+      "name": "HallFrontWall",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          140,
+          210
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1820,
+          600,
+          20
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryWarmPlaster.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallFarWall",
+      "name": "HallFarWall",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          2210,
+          140,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          20,
+          600,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryWarmPlaster.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallGalleryWallRear",
+      "name": "HallGalleryWallRear",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          410,
+          140,
+          -600
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          20,
+          600,
+          400
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryWarmPlaster.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallGalleryWallFront",
+      "name": "HallGalleryWallFront",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          410,
+          140,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          20,
+          600,
+          400
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryWarmPlaster.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallGalleryDoorHeader",
+      "name": "HallGalleryDoorHeader",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          410,
+          250,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          20,
+          380,
+          200
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryWarmPlaster.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallHighCeiling",
+      "name": "HallHighCeiling",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          445,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1820,
+          10,
+          1020
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryWarmPlaster.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallRearSkirting",
+      "name": "HallRearSkirting",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -154,
+          -797
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1800,
+          12,
+          3
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallFrontSkirting",
+      "name": "HallFrontSkirting",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -154,
+          197
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1800,
+          12,
+          3
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallFarSkirting",
+      "name": "HallFarSkirting",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          2197,
+          -154,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallGallerySkirtingRear",
+      "name": "HallGallerySkirtingRear",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          423,
+          -154,
+          -600
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          12,
+          400
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallGallerySkirtingFront",
+      "name": "HallGallerySkirtingFront",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          423,
+          -154,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          12,
+          400
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX500",
+      "name": "HallStoneJointX500",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          500,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX600",
+      "name": "HallStoneJointX600",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          600,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX700",
+      "name": "HallStoneJointX700",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          700,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX800",
+      "name": "HallStoneJointX800",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          800,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX900",
+      "name": "HallStoneJointX900",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          900,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX1000",
+      "name": "HallStoneJointX1000",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1000,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX1100",
+      "name": "HallStoneJointX1100",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1100,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX1200",
+      "name": "HallStoneJointX1200",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1200,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX1300",
+      "name": "HallStoneJointX1300",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX1400",
+      "name": "HallStoneJointX1400",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1400,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX1500",
+      "name": "HallStoneJointX1500",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1500,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX1600",
+      "name": "HallStoneJointX1600",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1600,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX1700",
+      "name": "HallStoneJointX1700",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1700,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX1800",
+      "name": "HallStoneJointX1800",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1800,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX1900",
+      "name": "HallStoneJointX1900",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1900,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX2000",
+      "name": "HallStoneJointX2000",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          2000,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointX2100",
+      "name": "HallStoneJointX2100",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          2100,
+          -159.82,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.18,
+          0.12,
+          1000
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointZN700",
+      "name": "HallStoneJointZN700",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -159.78,
+          -700
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1800,
+          0.12,
+          0.18
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointZN600",
+      "name": "HallStoneJointZN600",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -159.78,
+          -600
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1800,
+          0.12,
+          0.18
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointZN500",
+      "name": "HallStoneJointZN500",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -159.78,
+          -500
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1800,
+          0.12,
+          0.18
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointZN400",
+      "name": "HallStoneJointZN400",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -159.78,
+          -400
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1800,
+          0.12,
+          0.18
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointZN300",
+      "name": "HallStoneJointZN300",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -159.78,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1800,
+          0.12,
+          0.18
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointZN200",
+      "name": "HallStoneJointZN200",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -159.78,
+          -200
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1800,
+          0.12,
+          0.18
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointZN100",
+      "name": "HallStoneJointZN100",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -159.78,
+          -100
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1800,
+          0.12,
+          0.18
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointZ0",
+      "name": "HallStoneJointZ0",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -159.78,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1800,
+          0.12,
+          0.18
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallStoneJointZ100",
+      "name": "HallStoneJointZ100",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          -159.78,
+          100
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1800,
+          0.12,
+          0.18
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryStoneJoint.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallCeilingTrackN650",
+      "name": "HallCeilingTrackN650",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          432,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1500,
+          3,
+          5
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightBody650Z-650",
+      "name": "HallLightBody650Z-650",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          650,
+          427,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          34,
+          9,
+          17
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightDiffuser650Z-650",
+      "name": "HallLightDiffuser650Z-650",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          650,
+          422.4,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          29,
+          0.6,
+          12
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryLightDiffuser.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightBody1000Z-650",
+      "name": "HallLightBody1000Z-650",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1000,
+          427,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          34,
+          9,
+          17
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightDiffuser1000Z-650",
+      "name": "HallLightDiffuser1000Z-650",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1000,
+          422.4,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          29,
+          0.6,
+          12
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryLightDiffuser.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightBody1350Z-650",
+      "name": "HallLightBody1350Z-650",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1350,
+          427,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          34,
+          9,
+          17
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightDiffuser1350Z-650",
+      "name": "HallLightDiffuser1350Z-650",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1350,
+          422.4,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          29,
+          0.6,
+          12
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryLightDiffuser.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightBody1700Z-650",
+      "name": "HallLightBody1700Z-650",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1700,
+          427,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          34,
+          9,
+          17
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightDiffuser1700Z-650",
+      "name": "HallLightDiffuser1700Z-650",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1700,
+          422.4,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          29,
+          0.6,
+          12
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryLightDiffuser.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightBody2050Z-650",
+      "name": "HallLightBody2050Z-650",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          2050,
+          427,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          34,
+          9,
+          17
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightDiffuser2050Z-650",
+      "name": "HallLightDiffuser2050Z-650",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          2050,
+          422.4,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          29,
+          0.6,
+          12
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryLightDiffuser.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallCeilingTrack50",
+      "name": "HallCeilingTrack50",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1300,
+          432,
+          50
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1500,
+          3,
+          5
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightBody650Z50",
+      "name": "HallLightBody650Z50",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          650,
+          427,
+          50
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          34,
+          9,
+          17
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightDiffuser650Z50",
+      "name": "HallLightDiffuser650Z50",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          650,
+          422.4,
+          50
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          29,
+          0.6,
+          12
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryLightDiffuser.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightBody1000Z50",
+      "name": "HallLightBody1000Z50",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1000,
+          427,
+          50
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          34,
+          9,
+          17
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightDiffuser1000Z50",
+      "name": "HallLightDiffuser1000Z50",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1000,
+          422.4,
+          50
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          29,
+          0.6,
+          12
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryLightDiffuser.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightBody1350Z50",
+      "name": "HallLightBody1350Z50",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1350,
+          427,
+          50
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          34,
+          9,
+          17
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightDiffuser1350Z50",
+      "name": "HallLightDiffuser1350Z50",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1350,
+          422.4,
+          50
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          29,
+          0.6,
+          12
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryLightDiffuser.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightBody1700Z50",
+      "name": "HallLightBody1700Z50",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1700,
+          427,
+          50
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          34,
+          9,
+          17
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightDiffuser1700Z50",
+      "name": "HallLightDiffuser1700Z50",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          1700,
+          422.4,
+          50
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          29,
+          0.6,
+          12
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryLightDiffuser.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightBody2050Z50",
+      "name": "HallLightBody2050Z50",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          2050,
+          427,
+          50
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          34,
+          9,
+          17
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryCharcoal.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:HallLightDiffuser2050Z50",
+      "name": "HallLightDiffuser2050Z50",
+      "parentId": "$temp:hall",
+      "layers": 2,
+      "transform": {
+        "position": [
+          2050,
+          422.4,
+          50
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          29,
+          0.6,
+          12
+        ]
+      },
+      "components": [
+        {
+          "type": "RenderMeshVisual",
+          "properties": {
+            "mesh": "@asset:MuseumRoom/RoomFinishBox.mesh",
+            "mainMaterial": "@asset:MuseumRoom/GalleryLightDiffuser.mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "$temp:TyrannosaurusExhibitRoot",
+      "name": "TyrannosaurusExhibitRoot",
+      "layers": 1,
+      "transform": {
+        "position": [
+          1300,
+          -160,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "$temp:TyrannosaurusGuideStop",
+      "name": "TyrannosaurusGuideStop",
+      "layers": 1,
+      "transform": {
+        "position": [
+          1300,
+          -160,
+          -600
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "$temp:HallDoorApproach",
+      "name": "HallDoorApproach",
+      "layers": 1,
+      "transform": {
+        "position": [
+          340,
+          -160,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "$temp:HallDoorExit",
+      "name": "HallDoorExit",
+      "layers": 1,
+      "transform": {
+        "position": [
+          460,
+          -160,
+          -300
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "$temp:HallGuideRoute01",
+      "name": "HallGuideRoute01",
+      "layers": 1,
+      "transform": {
+        "position": [
+          600,
+          -160,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "$temp:HallGuideRoute02",
+      "name": "HallGuideRoute02",
+      "layers": 1,
+      "transform": {
+        "position": [
+          1000,
+          -160,
+          -650
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "$temp:TyrannosaurusViewingPoint",
+      "name": "TyrannosaurusViewingPoint",
+      "layers": 1,
+      "transform": {
+        "position": [
+          1300,
+          0,
+          -720
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "modify": {
+    "@sceneObject:FinishedSecondaryDoorSightline": {
+      "enabled": false
+    },
+    "@sceneObject:056-gallery-doorway-module/leaf/oak": {
+      "enabled": false
+    },
+    "@sceneObject:056-gallery-doorway-module/leaf/steel": {
+      "enabled": false
+    },
+    "@sceneObject:WheatFieldRoot": {
+      "transform.position": [
+        386,
+        -10,
+        -510
+      ]
+    }
+  }
+}

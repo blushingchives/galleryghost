@@ -1,0 +1,476 @@
+﻿{
+    "step":  "plan",
+    "status":  "ok",
+    "errors":  [
+
+               ],
+    "deviations":  [
+                       "Lens Studio is signed out: AI-generated models, images and RSG tokens are unavailable until sign-in. Use the requested sourced public-domain artwork and reusable CC0 models; n8n remains the external AI provider route.",
+                       "No background music: this is a spoken museum guide and quiet browsing utility; preserve speech clarity.",
+                       "Source preparation owns Assets/MuseumMedia and Assets/MuseumSource/museum-voice; frozen source asset paths are planning labels. Consumers must use source-prep actual paths, not duplicate downloads."
+                   ],
+    "retries":  0,
+    "tier":  "interactive",
+    "theme":  {
+                  "style":  "naturalistic, clean",
+                  "palette":  "warm white, charcoal, muted gold, deep blue",
+                  "mood":  "calm, attentive"
+              },
+    "assets":  [
+                   {
+                       "type":  "mesh",
+                       "name":  "MuseumGallery",
+                       "path":  "Assets/GeneratedMeshes/MuseumGallery.glb",
+                       "description":  "One reusable gallery room with clean pale walls, open visitor floor space and two artwork display locations; retain source geometry and neutral materials for clear viewing of the original museum images.",
+                       "animate":  "no",
+                       "rest":  "upright",
+                       "target_size_cm":  {
+                                              "x":  800,
+                                              "y":  320,
+                                              "z":  800
+                                          },
+                       "source":  "https://3dassets.dev/assets/art-gallery-and-exhibition-rooms-two-roo-1bc77295-starter-scene",
+                       "acquisition":  "reuse_requested_CC0_asset",
+                       "fallback":  "User explicitly permits the built-in Sunlit Room if importing the gallery is unavailable; do not silently substitute generated geometry."
+                   },
+                   {
+                       "type":  "mesh",
+                       "name":  "MuseumGuide",
+                       "path":  "Assets/GeneratedMeshes/MuseumGuide.glb",
+                       "description":  "Reusable adult human guide character standing upright, with an unobtrusive neutral outfit and clearly readable arms; preserve source rig for idle and walking, with a fixed pointing pose identifying artwork details.",
+                       "animate":  "yes",
+                       "rest":  "upright",
+                       "target_size_cm":  {
+                                              "x":  65,
+                                              "y":  170,
+                                              "z":  45
+                                          },
+                       "source":  "https://quaternius.com/packs/ultimatedanimatedcharacter",
+                       "acquisition":  "reuse_requested_free_character",
+                       "required_motion":  [
+                                               "idle",
+                                               "walk",
+                                               "point"
+                                           ],
+                       "fallback":  "The plan permits a fixed pointing pose plus the artwork ring; report unavailable animation clips explicitly."
+                   },
+                   {
+                       "type":  "sfx",
+                       "name":  "MuseumButtonClick",
+                       "description":  "Soft short UI click, 0.07 seconds, quiet attack and decay, unobtrusive under spoken narration."
+                   },
+                   {
+                       "type":  "sfx",
+                       "name":  "MuseumEngaged",
+                       "description":  "Gentle non-pitched confirmation swell, 0.22 seconds, signalling completion of artwork dwell without masking speech."
+                   },
+                   {
+                       "type":  "icon",
+                       "name":  "play_arrow",
+                       "description":  "Guide me, Hear the story, and Continue tour"
+                   },
+                   {
+                       "type":  "icon",
+                       "name":  "mic",
+                       "description":  "Ask a question and Listening status"
+                   },
+                   {
+                       "type":  "icon",
+                       "name":  "replay",
+                       "description":  "Replay introduction on revisit"
+                   },
+                   {
+                       "type":  "icon",
+                       "name":  "volume_off",
+                       "description":  "Browse quietly tour mode"
+                   },
+                   {
+                       "type":  "ui",
+                       "name":  "MuseumGuideUI",
+                       "path":  "Assets/Scripts/MuseumGuideUI.ts",
+                       "description":  "UIKit visitor controls, captions and speech status in a movable frame; passive view emitting intents; conditional controls follow tour state.",
+                       "elements":  [
+                                        {
+                                            "element":  "dialog",
+                                            "name":  "welcome",
+                                            "container":  "frame",
+                                            "description":  "Entry mode choice shown once",
+                                            "labels":  [
+                                                           "AR Museum Guide",
+                                                           "Guide me",
+                                                           "Browse quietly"
+                                                       ]
+                                        },
+                                        {
+                                            "element":  "hud-panel",
+                                            "name":  "conversation",
+                                            "container":  "frame",
+                                            "description":  "Current artwork, listening transcript or answer, tour progress, and availability status",
+                                            "labels":  [
+                                                           "Wheat Field with Cypresses",
+                                                           "Vincent van Gogh",
+                                                           "Listeningâ€¦",
+                                                           "Look for the little triangular peak in the hollow beneath the wave. That is Mount Fuji.",
+                                                           "Live questions need a configured connection."
+                                                       ]
+                                        },
+                                        {
+                                            "element":  "button-row",
+                                            "name":  "tourControls",
+                                            "container":  "frame",
+                                            "description":  "Conditional question and playback actions",
+                                            "labels":  [
+                                                           "Ask",
+                                                           "Hear the story",
+                                                           "Continue tour",
+                                                           "Ask again",
+                                                           "Replay"
+                                                       ]
+                                        },
+                                        {
+                                            "element":  "button-row",
+                                            "name":  "recordedQuestion",
+                                            "container":  "frame",
+                                            "description":  "Offline rehearsable question for each selected exhibit",
+                                            "labels":  [
+                                                           "Where is Mount Fuji?",
+                                                           "Which trees are the cypresses?"
+                                                       ]
+                                        }
+                                    ]
+                   },
+                   {
+                       "type":  "ui",
+                       "name":  "MuseumExhibitLabelUI",
+                       "path":  "Assets/Scripts/MuseumExhibitLabelUI.ts",
+                       "description":  "Reusable UIKit title/artist label beside each frame with a small dwell progress ring and optional detail name; no tap button required.",
+                       "elements":  [
+                                        {
+                                            "element":  "hud-panel",
+                                            "name":  "artworkLabel",
+                                            "container":  "backplate",
+                                            "description":  "One instance per artwork; ring fills during approximately two seconds of head-direction dwell",
+                                            "labels":  [
+                                                           "Wheat Field with Cypresses",
+                                                           "Vincent van Gogh",
+                                                           "Mount Fuji",
+                                                           "Look here to explore"
+                                                       ]
+                                        }
+                                    ]
+                   }
+               ],
+    "source_assets":  [
+                          {
+                              "type":  "texture",
+                              "name":  "GreatWave",
+                              "path":  "Assets/Museum/Art/GreatWave.jpg",
+                              "source":  "https://collectionapi.metmuseum.org/api/collection/v1/iiif/39799/140190/main-image",
+                              "credit":  "The Metropolitan Museum of Art, public domain",
+                              "preserve_aspect_ratio":  true
+                          },
+                          {
+                              "type":  "texture",
+                              "name":  "WheatFieldWithCypresses",
+                              "path":  "Assets/Museum/Art/WheatFieldWithCypresses.jpg",
+                              "source":  "https://collectionapi.metmuseum.org/api/collection/v1/iiif/436535/2383011/main-image",
+                              "credit":  "The Metropolitan Museum of Art, public domain",
+                              "preserve_aspect_ratio":  true
+                          },
+                          {
+                              "type":  "narration",
+                              "name":  "MuseumNarration",
+                              "path":  "Assets/Museum/Audio/",
+                              "description":  "Eight local WAV clips: three introduction sentences and one recorded answer for each exhibit; synthesize exact appendix scripts with local Windows voice, 24 kHz mono."
+                          },
+                          {
+                              "type":  "workflow",
+                              "name":  "MuseumVoiceBackend",
+                              "path":  "Assets/Museum/Backend/",
+                              "description":  "Extract plan starter source into two n8n import files, exhibit data and timing client; no provider keys in Lens."
+                          }
+                      ],
+    "external_dependencies":  [
+                                  "Download/import the two original Met images and record actual aspect ratios before placing highlights.",
+                                  "Import requested CC0 gallery or use the explicitly permitted built-in Sunlit Room; import free Quaternius character, record license and actual clip names.",
+                                  "n8n HTTPS webhook base and X-Museum-Demo token are not supplied. Build configurable disconnected mode plus working local recorded questions; live Q\u0026A verification requires these settings and Google credential in n8n.",
+                                  "Snap ASR requires network and microphone permission; verify installed API declarations, do not require Remote Service Gateway tokens.",
+                                  "Provider model identifiers in the plan require verification against provider documentation before a live request."
+                              ],
+    "music_included":  false,
+    "ui_api":  [
+                   {
+                       "path":  "Assets/Scripts/MuseumGuideUI.ts",
+                       "class_name":  "MuseumGuideUI",
+                       "public_methods":  [
+                                              "showWelcome(visible: boolean): void",
+                                              "setExhibit(title: string, artist: string, recordedQuestion: string): void",
+                                              "setCaption(text: string): void",
+                                              "setStatus(text: string): void",
+                                              "setControls(canAsk: boolean, canHearStory: boolean, canContinue: boolean, canReplay: boolean, canRecordedQuestion: boolean): void",
+                                              "setListening(active: boolean): void"
+                                          ],
+                       "events":  [
+                                      "onMode: PublicApi\u003cstring\u003e",
+                                      "onAsk: PublicApi\u003cvoid\u003e",
+                                      "onContinue: PublicApi\u003cvoid\u003e",
+                                      "onReplay: PublicApi\u003cvoid\u003e",
+                                      "onHearStory: PublicApi\u003cvoid\u003e",
+                                      "onRecordedQuestion: PublicApi\u003cvoid\u003e"
+                                  ]
+                   },
+                   {
+                       "path":  "Assets/Scripts/MuseumExhibitLabelUI.ts",
+                       "class_name":  "MuseumExhibitLabelUI",
+                       "public_methods":  [
+                                              "setExhibit(title: string, artist: string): void",
+                                              "setProgress(fraction: number): void",
+                                              "setActive(active: boolean): void",
+                                              "setDetail(label: string): void"
+                                          ],
+                       "events":  [
+
+                                  ]
+                   }
+               ],
+    "spatial_layout":  [
+                           {
+                               "name":  "MuseumGalleryRoot",
+                               "position_cm":  {
+                                                   "x":  0,
+                                                   "y":  -160,
+                                                   "z":  -280
+                                               },
+                               "size_cm":  {
+                                               "x":  800,
+                                               "y":  320,
+                                               "z":  800
+                                           },
+                               "note":  "Recenter source room from actual AABB: floor at camera-eye-relative -160 and front wall beyond art. Use permitted Sunlit Room if source unavailable. Never scale the source by assumed units without measuring bounds."
+                           },
+                           {
+                               "name":  "GreatWaveRoot",
+                               "position_cm":  {
+                                                   "x":  0,
+                                                   "y":  -8,
+                                                   "z":  -270
+                                               },
+                               "size_cm":  {
+                                               "x":  150,
+                                               "y":  102,
+                                               "z":  5
+                                           },
+                               "note":  "First work initially centered, facing +Z; 150cm image width, exact height = 150/sourceAspect; 102cm is outer-frame envelope, confirm source ratio. Art plane local XY, top-left normalized detail coordinates."
+                           },
+                           {
+                               "name":  "WheatFieldRoot",
+                               "position_cm":  {
+                                                   "x":  260,
+                                                   "y":  -8,
+                                                   "z":  -270
+                                               },
+                               "size_cm":  {
+                                               "x":  150,
+                                               "y":  125,
+                                               "z":  5
+                                           },
+                               "note":  "Same +Z front direction, separate floor station; exact image height from actual ratio. 110cm clear horizontal gap between frame edges; accessible by simulated visitor movement or direct test method."
+                           },
+                           {
+                               "name":  "GreatWaveLabel",
+                               "position_cm":  {
+                                                   "x":  0,
+                                                   "y":  -76,
+                                                   "z":  -267
+                                               },
+                               "size_cm":  {
+                                               "x":  98,
+                                               "y":  18,
+                                               "z":  2
+                                           },
+                               "note":  "UIKit label below work, with gap from actual frame lower edge; recompute Y if actual aspect requires it."
+                           },
+                           {
+                               "name":  "WheatFieldLabel",
+                               "position_cm":  {
+                                                   "x":  260,
+                                                   "y":  -88,
+                                                   "z":  -267
+                                               },
+                               "size_cm":  {
+                                               "x":  110,
+                                               "y":  18,
+                                               "z":  2
+                                           },
+                               "note":  "UIKit label below second work; do not truncate title."
+                           },
+                           {
+                               "name":  "GuideGreatWaveStand",
+                               "position_cm":  {
+                                                   "x":  -120,
+                                                   "y":  -160,
+                                                   "z":  -238
+                                               },
+                               "size_cm":  {
+                                               "x":  65,
+                                               "y":  170,
+                                               "z":  45
+                                           },
+                               "note":  "Feet on floor. Guide right edge -87.5 leaves 12.5cm from art left edge -75; preserves central sightline. Guide faces viewer until pointing toward local detail."
+                           },
+                           {
+                               "name":  "GuideWheatFieldStand",
+                               "position_cm":  {
+                                                   "x":  140,
+                                                   "y":  -160,
+                                                   "z":  -238
+                                               },
+                               "size_cm":  {
+                                               "x":  65,
+                                               "y":  170,
+                                               "z":  45
+                                           },
+                               "note":  "Equivalent left-side station for second work; move guide along points (-120,-160,-238),(-120,-160,-180),(140,-160,-180),(140,-160,-238)."
+                           },
+                           {
+                               "name":  "MuseumControlsRoot",
+                               "position_cm":  {
+                                                   "x":  0,
+                                                   "y":  -29,
+                                                   "z":  -110
+                                               },
+                               "size_cm":  {
+                                               "x":  48,
+                                               "y":  28,
+                                               "z":  3
+                                           },
+                               "note":  "UIKit movable controls occupy lower band (-43 to -15), away from art upper detail region; local panel layout handled exclusively by UIKit FlexLayout. Initial welcome replaces conversation. Avoid simultaneous overlapping panels; captions wrap with measured text height."
+                           }
+                       ],
+    "script_plan":  {
+                        "files":  [
+                                      "Assets/Scripts/MuseumGuideMain.ts",
+                                      "Assets/Scripts/MuseumExhibits.ts",
+                                      "Assets/Scripts/MuseumVoiceClient.ts",
+                                      "Assets/Scripts/MuseumSpeechInput.ts",
+                                      "Assets/Scripts/MuseumGuideMotion.ts",
+                                      "Assets/Scripts/MuseumArtworkView.ts",
+                                      "Assets/Scripts/MuseumGuideUI.ts",
+                                      "Assets/Scripts/MuseumExhibitLabelUI.ts"
+                                  ],
+                        "ownership":  [
+                                          {
+                                              "path":  "Assets/Scripts/MuseumGuideMain.ts",
+                                              "owns":  "Single source of truth: mode, exhibit session, sentence index, visited exhibits, active turn, accepted exchange and tour/question states; audio playback and transitions."
+                                          },
+                                          {
+                                              "path":  "Assets/Scripts/MuseumExhibits.ts",
+                                              "owns":  "Typed two-exhibit data imported from exact appendix notes/narration; three normalized top-left detail rectangles each. No runtime mutable tour state."
+                                          },
+                                          {
+                                              "path":  "Assets/Scripts/MuseumVoiceClient.ts",
+                                              "owns":  "n8n request validation, HTTPS answer JSON, Resource-backed WAV loading and timeout/errors; returns results without changing UI or playback."
+                                          },
+                                          {
+                                              "path":  "Assets/Scripts/MuseumSpeechInput.ts",
+                                              "owns":  "Snap ASR start/stop, partial transcript and once-only final result, with session token preventing old finals after interruption."
+                                          },
+                                          {
+                                              "path":  "Assets/Scripts/MuseumGuideMotion.ts",
+                                              "owns":  "Actual source rig clip playback, guide route movement, facing and pointing arm/pose; exposes walkToExhibit/pointAt/idle behavior with no question state."
+                                          },
+                                          {
+                                              "path":  "Assets/Scripts/MuseumArtworkView.ts",
+                                              "owns":  "Frame-local hit projection and normalized detail selection, outline ring transform and dwell visualization values; no raw UI text."
+                                          },
+                                          {
+                                              "path":  "Assets/Scripts/MuseumGuideUI.ts",
+                                              "owns":  "UIKit passive visitor panel implementing frozen ui_api; events contain intents only. Mode event strings guided or quiet."
+                                          },
+                                          {
+                                              "path":  "Assets/Scripts/MuseumExhibitLabelUI.ts",
+                                              "owns":  "Reusable passive UIKit title, artist, detail label and dwell ring/progress; two authored instances."
+                                          }
+                                      ],
+                        "inputs_and_wiring":  {
+                                                  "MuseumGuideMain":  [
+                                                                          "Optional typed @input MuseumGuideUI controls; discover via class getTypeName in OnStart only if not wired",
+                                                                          "@input Camera viewCamera",
+                                                                          "Two artwork roots or MuseumArtworkView components and two MuseumExhibitLabelUI components",
+                                                                          "@input MuseumGuideMotion guideMotion",
+                                                                          "Eight exact local AudioTrackAsset inputs or validated requireAsset paths from source-prep",
+                                                                          "One AudioComponent for narration/answers, separate SFX component so UI click cannot cut speech",
+                                                                          "Optional MuseumSpeechInput and MuseumVoiceClient typed references"
+                                                                      ],
+                                                  "MuseumArtworkView":  [
+                                                                            "Exhibit ID great_wave or wheat_field_with_cypresses",
+                                                                            "Image root, frame transform, highlight root, label reference; exact displayed image width and height from source ratio",
+                                                                            "Three calibrated detail rectangles; ray from camera centre projected onto image local XY"
+                                                                        ],
+                                                  "MuseumGuideMotion":  [
+                                                                            "Imported source guide root with feet origin corrected from measured AABB",
+                                                                            "Existing AnimationPlayer and actual clip names, or explicit permitted fixed-point pose",
+                                                                            "Two station positions and intermediate route waypoints from spatial_layout"
+                                                                        ],
+                                                  "ui_lifecycle":  "All reference inputs optional with @allowUndefined unless bootstrap demonstrably wires all. UI surfaces created in OnStart using UIKit 4.0.0, subscriptions to IK/HandInputData in OnStart, not onAwake. Bind controls after both view and main initialize; defer one tick if needed."
+                                              },
+                        "exposure_plan":  [
+                                              {
+                                                  "component":  "MuseumGuideMain",
+                                                  "settings":  [
+                                                                   "dwellSeconds = 2",
+                                                                   "engageDistanceCm = 360",
+                                                                   "leaveDistanceCm = 460",
+                                                                   "audioVolume = 0.8"
+                                                               ],
+                                                  "note":  "A brief glance off frame does not stop narration. Leaving distance or switching active work does."
+                                              },
+                                              {
+                                                  "component":  "MuseumVoiceClient",
+                                                  "settings":  [
+                                                                   "webhookBase = empty string",
+                                                                   "demoToken = empty string",
+                                                                   "requestMode = live",
+                                                                   "timeoutSeconds = 15"
+                                                               ],
+                                                  "note":  "No provider keys; local-only default until valid HTTPS base and demo token configured. Keep actual token out of documentation and tracked source."
+                                              },
+                                              {
+                                                  "component":  "MuseumGuideMotion",
+                                                  "settings":  [
+                                                                   "walkSpeedCmPerSecond = 95",
+                                                                   "turnSpeedDegreesPerSecond = 180"
+                                                               ]
+                                              },
+                                              {
+                                                  "component":  "MuseumGuideUI",
+                                                  "settings":  [
+                                                                   "panelWidthCm = 48",
+                                                                   "captionFontSize = package-appropriate readable size"
+                                                               ]
+                                              }
+                                          ],
+                        "behavior_contract":  [
+                                                  "Show guided/quiet choice once. Both modes allow questions. Guided engages introduction after dwell; quiet offers Hear the story. On revisit offer Replay and never auto-replay completed introduction.",
+                                                  "Head-direction ray selects frame within engage distance. Accumulate continuous same-frame dwell for two seconds; looking away before completion resets progress. After engagement brief gaze away preserves current narration. Switching exhibit or leaving invalidates turn, stops audio, clears highlight and exchange.",
+                                                  "Pinch on Ask or artwork detail immediately stops narration or answer, saves current intro sentence index, increments turn ID, clears stale highlight, snapshots selected detail before microphone start, shows Listening. Global pinch handler must avoid double dispatch when UI button consumes same gesture.",
+                                                  "ASR partial updates caption. Submit exactly once on final. New question cancels old request logically using monotonically increasing turn plus exhibit session ID; never await old audio before starting new listening.",
+                                                  "Accept answer only when response turnId and exhibitId match active request. Allow pointTo only among current artwork\u0027s three detail IDs. Show caption and point immediately; remote voice completion checks same session/turn again after resource and audio loading.",
+                                                  "Continue invalidates any pending turn and restarts interrupted intro sentence from local clip beginning; completing one sentence increments cursor. If interruption was during answer retain original tour cursor rather than answer cursor. Completion updates visited status.",
+                                                  "Recorded question bypasses network, plays exact local answer clip, correct highlight and guide gesture in either mode. Ask again starts a fresh listening turn. Unknown detail clears outline; unsupported question answer must remain grounded to supplied notes.",
+                                                  "Live lastExchange contains only last accepted question/answer for this exhibit; clear it on switch/leave. Audio errors retain caption and Continue. Network absent does not invent generated answer; use local recorded question explicitly.",
+                                                  "Expose public selectExhibit(exhibitId: string), askRecordedQuestion(), submitQuestion(question: string), continueTour() for preview verification/debugger; these drive same production transitions, never separate fake test behavior.",
+                                                  "First validate Hokusai offline narration/interrupt/recorded Fuji/Continue and rapid question invalidation before enabling second exhibit and walking route. Then exercise both works and departure/revisit."
+                                              ],
+                        "verification":  [
+                                             "Real TypeScript check plus clean startup logs",
+                                             "Screenshot panel text and both original images, inspect calibrated Fuji/cypress rings",
+                                             "Interrupt intro sentence two then Continue restarts sentence two",
+                                             "Issue second question before first answer loads and prove first cannot caption/play",
+                                             "Switch or leave while remote reply pending; no stale speech or outline",
+                                             "Quiet mode Hear the story, guided auto intro, revisit Replay",
+                                             "ASR live transcript/final once, live n8n only if credentials supplied",
+                                             "Record external unavailable service/asset limitations honestly"
+                                         ]
+                    }
+}

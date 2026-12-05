@@ -1,0 +1,16 @@
+- !<AssetImportMetadata/d4aeb53e-aab7-44e6-81e1-e6f9c9273b40>
+  ImportedAssetIds:
+    MarkdownAsset: !<reference> a5e3dc3a-c034-4cf0-a38c-55f1a38bee55
+  ImporterName: MarkdownAssetImporter
+  PrimaryAsset: !<reference> a5e3dc3a-c034-4cf0-a38c-55f1a38bee55
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    {}
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000

@@ -1,0 +1,125 @@
+- !<AssetImportMetadata/ae3846be-8b71-4067-91f9-2e5d194ea59e>
+  ImportedAssetIds:
+    26ba073d67b9d0dd: !<reference> f82655f7-0611-46ac-8159-49827f026a87
+    5c00ff2fa6202642: !<reference> 3f59fe05-ddb7-4f4b-8266-0e0fc7eb78e1
+    88ab437fd121cc69: !<reference> 234e5bb0-6cd9-4026-9455-cd604416ca0c
+    8c2c6f3cf8d060fd: !<reference> eb8f8a12-827b-404b-b991-d8e0a4bdcb93
+    Meshes/NativeMuseumMerged: !<reference> 481556a1-dafa-4c73-9705-e69bcecb8948
+    Scene: !<reference> 3917976d-ac9e-40ec-b5c0-3980f4ef37b2
+    e21a1de8b9ce7b0e: !<reference> b7721b72-2dfd-4253-b290-9402984760d8
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 3917976d-ac9e-40ec-b5c0-3980f4ef37b2
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> feb2bf27-8e74-44e8-b36b-939cf2c23d36
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<SceneObject/234e5bb0-6cd9-4026-6baa-329fbbe935f3>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> eb8f8a12-827b-404b-466e-271f5b42346c
+  Components:
+    []
+- !<SceneObject/3f59fe05-ddb7-4f4b-7d99-f1f03814871e>
+  PrefabRemaps:
+    []
+  Name: sceneObject_3
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b7721b72-2dfd-4253-4d6f-6bfd67b89f27
+- !<RenderMeshVisual/b7721b72-2dfd-4253-4d6f-6bfd67b89f27>
+  PrefabRemaps:
+    []
+  Name: NativeMuseumMerged
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    []
+  Mesh: !<reference> 481556a1-dafa-4c73-9705-e69bcecb8948
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/eb8f8a12-827b-404b-466e-271f5b42346c>
+  PrefabRemaps:
+    []
+  Name: Scene0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 3f59fe05-ddb7-4f4b-7d99-f1f03814871e
+  Components:
+    []
+- !<SceneObject/f82655f7-0611-46ac-7ea6-b67d80fd9578>
+  PrefabRemaps:
+    []
+  Name: NativeMuseumAligned
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 234e5bb0-6cd9-4026-6baa-329fbbe935f3
+  Components:
+    []
+- !<ObjectPrefabAssetData/feb2bf27-8e74-44e8-b36b-939cf2c23d36>
+  Prototype: !<ObjectOwner/22471efd-4264-4459-87f7-9a10f234fd0a>
+    PackagePath: ""
+    objects:
+      - !<own> f82655f7-0611-46ac-7ea6-b67d80fd9578

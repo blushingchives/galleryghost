@@ -1,0 +1,125 @@
+- !<AssetImportMetadata/77d3ab05-a63c-42d1-94b4-c4c532ad0793>
+  ImportedAssetIds:
+    26ba073d67b9d0dd: !<reference> a3552803-7b5d-4e53-b034-cc1c4ab22e24
+    5c00ff2fa6202642: !<reference> e9c9bcf6-8c3b-4386-bfa0-6fda0f355f97
+    88ab437fd121cc69: !<reference> d470620b-3195-45f8-b690-d445157a62aa
+    8c2c6f3cf8d060fd: !<reference> 115ff6b1-cd8a-4cb5-9e3a-f49c1ac07819
+    Meshes/NativeGallery: !<reference> 215ff90a-2141-4977-82db-8f2682dfa6a9
+    Scene: !<reference> 9a6b6a83-2cad-4ac7-b689-1939fb4a4052
+    e21a1de8b9ce7b0e: !<reference> 68433bcf-8025-4329-b068-44c3839d9d1c
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 9a6b6a83-2cad-4ac7-b689-1939fb4a4052
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 1b0e11df-e25d-44e1-8184-55fba405050d
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<SceneObject/115ff6b1-cd8a-4cb5-61c5-0b63e53f87e6>
+  PrefabRemaps:
+    []
+  Name: Scene0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> e9c9bcf6-8c3b-4386-405f-9025f0caa068
+  Components:
+    []
+- !<ObjectPrefabAssetData/1b0e11df-e25d-44e1-8184-55fba405050d>
+  Prototype: !<ObjectOwner/6757553c-dad8-4beb-b5be-72e1ea107575>
+    PackagePath: ""
+    objects:
+      - !<own> a3552803-7b5d-4e53-4fcb-33e3b54dd1db
+- !<RenderMeshVisual/68433bcf-8025-4329-4f97-bb3c7c6262e3>
+  PrefabRemaps:
+    []
+  Name: NativeGallery
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    []
+  Mesh: !<reference> 215ff90a-2141-4977-82db-8f2682dfa6a9
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/a3552803-7b5d-4e53-4fcb-33e3b54dd1db>
+  PrefabRemaps:
+    []
+  Name: NativeGalleryTangent
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> d470620b-3195-45f8-496f-2bbaea859d55
+  Components:
+    []
+- !<SceneObject/d470620b-3195-45f8-496f-2bbaea859d55>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 115ff6b1-cd8a-4cb5-61c5-0b63e53f87e6
+  Components:
+    []
+- !<SceneObject/e9c9bcf6-8c3b-4386-405f-9025f0caa068>
+  PrefabRemaps:
+    []
+  Name: sceneObject_3
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 68433bcf-8025-4329-4f97-bb3c7c6262e3

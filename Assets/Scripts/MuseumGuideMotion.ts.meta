@@ -1,0 +1,67 @@
+- !<AssetImportMetadata/277371ec-f4bc-4929-b773-1ef7b8096a0d>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> db620a4e-10fe-4fab-9bba-9b5173fa2ebb
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> db620a4e-10fe-4fab-9bba-9b5173fa2ebb
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 9e198237-c9c2-4359-8708-8a1bc51184ec
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/9e198237-c9c2-4359-8708-8a1bc51184ec>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 189977bb-68e4-4149-acd5-f20dcdef96f8
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    animationPlayer: false
+    dinosaurRouteWaypoints: false
+    dinosaurStop: false
+    greatWaveStop: false
+    guideVisual: false
+    routeWaypoints: false
+    wheatFieldStop: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - guideVisual: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      animationPlayer: !<reference.AnimationPlayer> 00000000-0000-0000-0000-000000000000
+      greatWaveStop: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      wheatFieldStop: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      routeWaypoints: !<reference.SceneObject[]>
+        []
+      dinosaurStop: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dinosaurRouteWaypoints: !<reference.SceneObject[]>
+        []
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject guideVisual {"hint":"Imported human guide child, scaled once by scene bootstrap"}'
+    - '// @input Component.AnimationPlayer animationPlayer {"hint":"Source AnimationPlayer; discovered recursively when absent"}'
+    - '// @input SceneObject greatWaveStop {"hint":"Hokusai guide stop, authored relative to its wall mount; rotation faces the visitor"}'
+    - '// @input SceneObject wheatFieldStop {"hint":"Van Gogh guide stop, authored relative to its wall mount; rotation faces the visitor"}'
+    - '// @input SceneObject[] routeWaypoints {"hint":"Ordered intermediate route anchors from Hokusai to Van Gogh, clearing the bench"}'
+    - '// @input SceneObject dinosaurStop {"hint":"Dinosaur guide stop beside the skeleton"}'
+    - '// @input SceneObject[] dinosaurRouteWaypoints {"hint":"Ordered anchors from Van Gogh through the doorway and around the skeleton"}'

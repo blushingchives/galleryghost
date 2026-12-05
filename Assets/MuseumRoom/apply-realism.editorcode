@@ -1,0 +1,37 @@
+const model = pluginSystem.findInterface(Editor.Model.IModel);
+const scene = model.project.scene;
+const objects: Editor.Model.SceneObject[] = [];
+function visit(o: Editor.Model.SceneObject) { objects.push(o); o.children.forEach(visit); }
+scene.rootSceneObjects.forEach(visit);
+const get = (name: string) => objects.find(o => o.name === name);
+const assets = model.project.assetManager.assets;
+const material = (name: string) => assets.find(a => a.name === name && a.isOfType('Material')) as Editor.Assets.Material;
+const plaster = material('GalleryWarmPlaster');
+const floor = material('GalleryLimestone');
+const trim = material('GalleryCharcoal');
+const wood = material('GalleryOakAccent');
+if (!plaster || !floor || !trim || !wood) return {ok:false, reason:'Expected new preset material not in asset manager'};
+const roots = ['SimulationScenery','GreatWaveSimulationVisuals','WheatFieldSimulationVisuals'].map(get).filter(Boolean);
+let assigned = 0;
+function finish(o: Editor.Model.SceneObject) {
+  const visual = o.getComponent('RenderMeshVisual') as Editor.Components.RenderMeshVisual;
+  if (visual) {
+    const next = visual.materials.map(m => {
+      if (!m) return m;
+      if (/^00[0-9]-gallery-floor|^01[01]-gallery-floor/.test(o.name)) return floor;
+      if (m.name === 'white' || m.name === 'linen' || m.name === 'RoomFinishPaint') return plaster;
+      if (m.name === 'steel' || m.name === 'ink') return trim;
+      if (m.name === 'oak') return wood;
+      return m;
+    });
+    if (next.some((m, i) => !m.isSame(visual.materials[i]))) { visual.materials = next; assigned++; }
+  }
+  o.children.forEach(finish);
+}
+roots.forEach(finish);
+const ambient = get('Ambient Light')?.getComponent('LightSource') as Editor.Components.LightSource;
+const key = get('Light')?.getComponent('LightSource') as Editor.Components.LightSource;
+if (ambient) { ambient.intensity = .35; ambient.color = new vec4(1,.97,.93,1); }
+if (key) { key.intensity = .72; key.color = new vec4(1,.965,.91,1); }
+model.project.save();
+return {ok:true, assigned, ambient:ambient?.intensity, key:key?.intensity, sourceGuideSkinPreserved:true, saved:true};

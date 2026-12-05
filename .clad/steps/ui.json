@@ -1,0 +1,96 @@
+﻿{
+    "helper":  "Assets/Scripts/UIKitHelpers.ts",
+    "ui_packages":  {
+                        "InteractionKit":  {
+                                               "installed_version":  "4.0.0"
+                                           },
+                        "UIKit":  {
+                                      "imports_verified":  true,
+                                      "contract":  "references/uikit-4.0.md",
+                                      "installed_version":  "4.0.0"
+                                  }
+                    },
+    "runtime_log_status":  "clean_existing_scene",
+    "step":  "ui",
+    "icons_used":  [
+                       "Assets/Icons/play_arrow.png",
+                       "Assets/Icons/mic.png",
+                       "Assets/Icons/replay.png",
+                       "Assets/Icons/volume_off.png"
+                   ],
+    "retries":  0,
+    "errors":  [
+
+               ],
+    "text_only_fallbacks":  [
+
+                            ],
+    "recompile_status":  "ok",
+    "deviations":  [
+                       "Two modules authored inline because all four shared agent slots were occupied.",
+                       "UIKit helper snapshot was not copied: its LS 5.25 stamp does not exactly identify active LS 5.25.1.26112106; project-local composition was authored from installed package declarations.",
+                       "Dwell indicator uses stepped circular text glyphs because UIKit has no determinate circular progress widget.",
+                       "Runtime visual verification remains pending authored scene attachment."
+                   ],
+    "status":  "ok",
+    "modules":  [
+                    {
+                        "inputs":  [
+                                       {
+                                           "name":  "panelWidthCm",
+                                           "value":  48,
+                                           "type":  "number"
+                                       }
+                                   ],
+                        "events":  [
+                                       "onMode: PublicApi\u003cstring\u003e",
+                                       "onAsk: PublicApi\u003cvoid\u003e",
+                                       "onContinue: PublicApi\u003cvoid\u003e",
+                                       "onReplay: PublicApi\u003cvoid\u003e",
+                                       "onHearStory: PublicApi\u003cvoid\u003e",
+                                       "onRecordedQuestion: PublicApi\u003cvoid\u003e",
+                                       "onSelectExhibit: PublicApi\u003cstring\u003e",
+                                       "onSampleFollowUp: PublicApi\u003cvoid\u003e"
+                                   ],
+                        "class_name":  "MuseumGuideUI",
+                        "path":  "Assets/Scripts/MuseumGuideUI.ts",
+                        "public_methods":  [
+                                               "showWelcome(visible: boolean): void",
+                                               "setExhibit(title: string, artist: string, recordedQuestion: string): void",
+                                               "setCaption(text: string): void",
+                                               "setStatus(text: string): void",
+                                               "setControls(canAsk: boolean, canHearStory: boolean, canContinue: boolean, canReplay: boolean, canRecordedQuestion: boolean): void",
+                                               "setListening(active: boolean): void"
+                                           ],
+                        "authored_surfaces":  [
+                                                  "MuseumControlsRoot/WelcomeContent",
+                                                  "MuseumControlsRoot/ConversationContent"
+                                              ]
+                    },
+                    {
+                        "path":  "Assets/Scripts/MuseumExhibitLabelUI.ts",
+                        "public_methods":  [
+                                               "setExhibit(title: string, artist: string): void",
+                                               "setProgress(fraction: number): void",
+                                               "setActive(active: boolean): void",
+                                               "setDetail(label: string): void"
+                                           ],
+                        "inputs":  [
+                                       {
+                                           "name":  "panelWidthCm",
+                                           "value":  98,
+                                           "type":  "number"
+                                       },
+                                       {
+                                           "name":  "panelHeightCm",
+                                           "value":  18,
+                                           "type":  "number"
+                                       }
+                                   ],
+                        "events":  [
+
+                                   ],
+                        "class_name":  "MuseumExhibitLabelUI"
+                    }
+                ]
+}

@@ -1,0 +1,94 @@
+﻿{
+    "errors":  [
+
+               ],
+    "created_roots":  [
+                          "GreatWaveRoot",
+                          "WheatFieldRoot",
+                          "MuseumControlsRoot",
+                          "MuseumControlsRoot/WelcomeContent",
+                          "MuseumControlsRoot/ConversationContent",
+                          "GreatWaveLabel",
+                          "WheatFieldLabel",
+                          "MuseumGuideRoot",
+                          "MuseumGuideRoot/MuseumGuideMesh"
+                      ],
+    "guide":  {
+                  "handRightId":  "c739cddb-d563-47a4-b415-97e4cde31cc2",
+                  "rootId":  "77aae5cb-4f7b-4caa-a4f9-706b62cb4916",
+                  "animationPlayerId":  "22b7a7ca-fe9f-4059-adde-e4f5277809e8",
+                  "meshId":  "4fb885de-57ea-45a3-8ef9-4b95986794e2",
+                  "upperArmRightId":  "38a7809a-a3c2-4bf9-8866-bb9adbcccce8",
+                  "aabb_min":  [
+                                   -207.51226806640625,
+                                   -159.99998474121094,
+                                   -264.56011962890625
+                               ],
+                  "lowerArmRightId":  "a30a87cb-5dcd-4808-a9c3-2c391399fc1d",
+                  "mesh_local_position":  [
+                                              0,
+                                              1.0043721199035645,
+                                              0
+                                          ],
+                  "measured_height_cm":  170,
+                  "aabb_max":  [
+                                   -32.487724304199219,
+                                   10.000015258789063,
+                                   -211.43988037109375
+                               ],
+                  "mesh_local_scale":  [
+                                           54.025459289550781,
+                                           54.025459289550781,
+                                           54.025459289550781
+                                       ]
+              },
+    "applies_used":  2,
+    "status":  "ok",
+    "retries":  0,
+    "step":  "bootstrap-ui",
+    "deviations":  [
+                       "Skeleton and bootstrap-ui combined because sourced guide was already available; no proxy generation.",
+                       "Artwork visuals await authored non-UI scripts.",
+                       "Guide authored T-pose width175cm; actual Idle bounds must be checked after script wiring."
+                   ],
+    "project_saved":  true,
+    "apply_errors":  [
+
+                     ],
+    "ui_components_attached":  [
+                                   {
+                                       "root":  "MuseumControlsRoot",
+                                       "componentId":  "9e05e2f7-d9be-4cab-9224-5595f29a72a0",
+                                       "class_name":  "MuseumGuideUI"
+                                   },
+                                   {
+                                       "root":  "GreatWaveLabel",
+                                       "componentId":  "137db821-d422-45eb-9e59-71158961ade5",
+                                       "class_name":  "MuseumExhibitLabelUI"
+                                   },
+                                   {
+                                       "root":  "WheatFieldLabel",
+                                       "componentId":  "ff6d6571-efca-4d7d-8946-e2ea0bae6294",
+                                       "class_name":  "MuseumExhibitLabelUI"
+                                   }
+                               ],
+    "created_assets":  [
+                           {
+                               "path":  "Assets/Materials/MuseumArtwork.mat",
+                               "id":  "45dc1c19-6812-4cc4-9125-0b42f7fa7c6b",
+                               "base_texture_enabled":  true
+                           },
+                           {
+                               "path":  "Assets/Materials/MuseumSolid.mat",
+                               "id":  "69f85854-20f1-475f-a3fa-500da2fa230b",
+                               "base_texture_enabled":  false
+                           }
+                       ],
+    "preview":  {
+                    "previewName":  "Headless Preview",
+                    "input":  "Sunlit Room",
+                    "visiblePreviewName":  "Preview 1",
+                    "device":  "SPECS 27",
+                    "both_configured":  true
+                }
+}

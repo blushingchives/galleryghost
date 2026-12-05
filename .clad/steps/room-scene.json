@@ -1,0 +1,55 @@
+{
+  "step": "room-scene",
+  "status": "implemented_unverified",
+  "errors": [],
+  "deviations": [
+    "Original gallery KHR_mesh_quantization imports with inflated bounds in Lens Studio. A reproducible compatibility GLB decodes 270 vertex accessors to FLOAT while preserving original source geometry/materials.",
+    "Right-wall inner surface measured at x381.975cm; Van Gogh target moved from proposed x396 to x378 so the full 4cm canvas and deep frame remain visible against the wall.",
+    "Bench shifted to x-30cm near room centre, retaining comfortable entrance and guide clearance.",
+    "Builder screenshot tool call failed after scene completion. All MCP work stopped; captures, visual review and interactions remain unverified."
+  ],
+  "project_saved": true,
+  "recompile_status": "succeeded",
+  "startup_status": "running",
+  "runtime_errors": [],
+  "runtime_warnings": ["Pre-existing UIKit TextMeasurement capitilizationOverride deprecation"],
+  "runtime_evidence": ["Museum simulation {visible:true,editor:true}", "MuseumGuide ready: local narration, recorded questions, and tour resume."],
+  "source": {
+    "original": "Assets/MuseumMedia/gallery.glb",
+    "compatibility": "Assets/MuseumRoom/MuseumRoom.glb",
+    "generator": "Assets/MuseumRoom/prepare-room.cjs",
+    "evidence": "Assets/MuseumRoom/source-preparation.json",
+    "decoded_accessors": 270,
+    "kept_source_units": 29,
+    "floor_tiles": 12,
+    "wall_modules": 14,
+    "frame_sources": ["062-framed-canvas-large", "063-framed-canvas"],
+    "benches": 1,
+    "source_to_world": "source coordinates * 100 + (600,-160,100)cm, except repositioned bench and frame mounts",
+    "room_aabb_cm": {"min": [-418.0304,-166.003,-617.996], "max": [418.0254,160,25.9911]}
+  },
+  "artworks": [
+    {"root":"GreatWaveRoot","position_cm":[-40,-10,-596],"rotation_degrees":[0,0,0],"image_width_cm":38.1,"image_height_cm":26.035,"frame_outer_cm":[52.1,40.035,3],"mat_outer_cm":[48.1,36.035],"simulation_root_id":"c8151a5d-106a-4e42-a960-036daff15159","highlight_remains_on_target_layer":true},
+    {"root":"WheatFieldRoot","position_cm":[378,-10,-320],"rotation_degrees":[0,-90,0],"image_width_cm":93.4,"image_height_cm":74.3308333333,"frame_outer_cm":[103.4,84.33,6],"canvas_depth_cm":4,"simulation_root_id":"14d2e88d-0dad-4002-b879-546d3cc9ce3f","highlight_remains_on_target_layer":true}
+  ],
+  "guide": {
+    "start_position_cm":[-110,-160,-545],
+    "stops_world_cm":[[-110,-160,-545],[340,-160,-430]],
+    "stop_ids":["094440a2-d4be-47f4-a500-ed4faa77956e","87135678-1e12-43cc-a07f-032a00bb95ce"],
+    "intermediate_route_world_cm":[[-40,-160,-485],[100,-160,-420],[275,-160,-430]],
+    "route_ids":["e788c56e-8082-4019-a500-e39a05496065","95d40682-1922-4456-ba50-4f3867601f76","257c97d6-da59-4eb8-bd3b-12e332df00f2"],
+    "all_refs_read_back":true
+  },
+  "bench": {"centre_xz_cm":[-30,-320],"aabb_cm":{"min":[-108,-160.0033,-343.00427246],"max":[48,-113.502861,-296.9956665]},"minimum_guide_centre_clearance_cm":91.7336032919,"guide_radius_cm":32.5,"minimum_guide_surface_clearance_cm":59.2336032919,"minimum_visitor_centre_clearance_cm":56.9119814274,"visitor_radius_cm":25,"minimum_visitor_surface_clearance_cm":31.9119814274,"evidence":"Assets/MuseumRoom/clearance-evidence.json","arithmetic_passed":true},
+  "visibility": {
+    "simulation_layer_mask":2,"persistent_layer_mask":1,"camera_render_mask":3,
+    "saved_simulation_roots_enabled":false,"controller_outside_simulation":true,
+    "controller_id":"c11502fa-e232-422b-950a-6c7a634fdd7d",
+    "three_simulation_refs_read_back":true,"camera_mask_read_back":true,
+    "physical_device_gate":"DeviceInfoSystem.isEditor() must be true to enable simulation",
+    "scenery_root_id":"bf1eb40a-a520-4319-9db1-988f81b2092b"
+  },
+  "preview": {"environment":"Plane","headless":"Headless Preview","visible":"Preview 1","device":"SPECS 27","entry_position_cm":[300,0,-40],"entry_yaw_degrees":31,"entry_pose_set_by_builder":true},
+  "remaining_verification": ["Entrance and oblique screenshots", "Front and side frame review", "Hokusai interrupt/recorded Fuji/sidestep/resume test", "Van Gogh walking route and cypress cue test", "Simulation hidden while guide and cues remain active"],
+  "artifacts": ["Assets/MuseumRoom/stage-room.editorcode", "Assets/MuseumRoom/check-clearance.cjs", "Assets/MuseumRoom/clearance-evidence.json", ".clad/steps/room-scripts.json"]
+}

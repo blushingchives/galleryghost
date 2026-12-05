@@ -1,0 +1,37 @@
+﻿{
+    "step":  "skeleton",
+    "retries":  0,
+    "errors":  [
+
+               ],
+    "instantiated":  [
+                         {
+                             "count":  1,
+                             "position_cm":  [
+                                                 -120,
+                                                 -160,
+                                                 -238
+                                             ],
+                             "mesh":  "Assets/MuseumMedia/MuseumGuide.gltf",
+                             "object_name":  "MuseumGuideRoot/MuseumGuideMesh"
+                         }
+                     ],
+    "applies_used":  2,
+    "created_roots":  [
+                          "GreatWaveRoot",
+                          "WheatFieldRoot",
+                          "MuseumControlsRoot",
+                          "MuseumControlsRoot/WelcomeContent",
+                          "MuseumControlsRoot/ConversationContent",
+                          "GreatWaveLabel",
+                          "WheatFieldLabel",
+                          "MuseumGuideRoot",
+                          "MuseumGuideRoot/MuseumGuideMesh"
+                      ],
+    "deviations":  [
+                       "Actual sourced rig used directly, no proxies.",
+                       "Full scene not yet wired; visibility verification pending final bootstrap."
+                   ],
+    "status":  "ok",
+    "visible_confirmed":  false
+}

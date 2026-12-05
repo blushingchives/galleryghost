@@ -1,0 +1,28 @@
+{
+  "projectSaved": true,
+  "preview": "Preview 1",
+  "compile": "passed",
+  "startup": "passed; existing UIKit deprecation warnings",
+  "skeletonWorldBoundsCm": {
+    "min": [700, -160, -459.1296434402466],
+    "max": [1900, 267.092981338501, -140.87035655975342],
+    "size": [1200, 427.092981338501, 318.2592868804932],
+    "measurement": "Union of four RenderMeshVisual mesh vertex bounds under the imported 100 cm-per-metre transform. The stock bounding-box query reports only the first visual on this node."
+  },
+  "tailCue": {
+    "worldPositionCm": [1650, 170, -300],
+    "diameterCm": 220,
+    "caption": "Its long, powerful tail helped balance its large head and body as it moved on two legs."
+  },
+  "testedThroughUI": [
+    "Guide me",
+    "Select T. rex and guide walks through the authored doorway route",
+    "Recorded tail question displays the accepted caption, enables the tail cue, and plays the local answer",
+    "Replay, interrupt during sentence index 1, then Continue restarts tyrannosaurus-intro-02 with sentence index 1",
+    "Fresh startup after restoring simulation visibility"
+  ],
+  "sceneryHideCheck": "Simulation roots for both artwork faces and the dinosaur were disabled while TyrannosaurusExhibitRoot stayed enabled. The scenery switch was restored and the project saved.",
+  "backend": "Third-exhibit fixed-answer production node exercised locally; remote workflows remain unpublished and live latency untested.",
+  "unverified": ["Physical device performance", "Physical museum registration", "Live ASR and n8n Q&A", "Full regressions for every original artwork interaction"],
+  "screenshot": "Assets/MuseumSource/Tyrannosaurus-hall-preview.png"
+}
