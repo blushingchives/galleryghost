@@ -260,3 +260,9 @@ Assets/**/*.worldmesh !filter !diff !merge text eol=lf linguist-language=yaml me
 Packages/**/*.worldmesh !filter !diff !merge text eol=lf linguist-language=yaml merge=lens-studio-yaml-merge
 
 # Shipped by Lens Studio
+
+# GalleryGhost stores asset contents directly in Git, not Git LFS.
+# Keep these overrides after the Lens Studio generated section so a fresh
+# checkout does not run the LFS filter or install its checkout hook.
+Assets/**/* !filter
+Packages/**/* !filter

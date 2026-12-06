@@ -2,9 +2,27 @@
 
 ![GalleryGhost — Your personal AR museum guide. A small ghost peeks from the corner of a picture frame.](devpost/galleryghost-banner.png)
 
-## Run the museum in Lens Studio Preview
+## Run the GalleryGhost in Lens Studio Preview
 
 The project was saved with **Lens Studio 5.25.1**. The judging demo runs locally without a backend or provider keys.
+
+Clone the project in PowerShell:
+
+```powershell
+git clone -c core.longpaths=true https://github.com/blushingchives/galleryghost.git
+cd galleryghost
+git status --short
+```
+
+The last command should print no changed files. `core.longpaths=true` supports the museum's long asset paths on Windows. Assets are stored directly in Git; Git LFS is not required. Alternatively, use GitHub's **Code > Download ZIP** and extract the complete archive.
+
+If an earlier clone reported an active `post-checkout` hook or files that “should have been pointers,” clone the corrected repository into a new directory after the fix is published:
+
+```powershell
+git clone -c core.longpaths=true https://github.com/blushingchives/galleryghost.git galleryghost-clean
+```
+
+Keep any work in the old directory until the new copy opens successfully. Do not disable Git's clone protection.
 
 1. Download or clone the complete project, extract it to a writable directory, and open **galleryghost.esproj** in Lens Studio. Keep the Assets and Packages folders alongside the project file. Wait for asset import and script compilation to finish.
 2. Open the main **Preview** panel and choose **SPECS 27**. Use **Interactive** input. The museum is a project-local environment. If a grid or a furnished living room appears, the editor is using one of its stock environments.
