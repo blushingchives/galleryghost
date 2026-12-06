@@ -29,19 +29,19 @@ The project was saved with **Lens Studio 5.25.1**. The judging demo runs locally
 
 I’ve always enjoyed visiting museums and learning about the history of a place, the events that shaped it, or the animals that once lived there. One frustration, though, is how often the tools meant to help visitors understand an exhibit end up drawing their attention away from it.
 
-Using an audio guide often starts with a hunt for a QR code to scan or a number to key in. Even after finding the right track, a visitor might hear a whole explanation of a figure in a painting and still wonder which figure the narrator meant. A museum guide could simply point to it.
+Using an audio guide often starts with a hunt for a QR code to scan or a number to key in. Even after finding the right track, a visitor might hear a whole explanation of a figure in a painting and still wonder which figure the narrator meant. A human guide standing beside the visitor could simply point to the figure.
 
 Some AR-enabled exhibits ask museum-goers to download an app and hold up their phones to see the content. When visitors are standing in front of a painting, it feels a little strange to ask them to look at it through a phone. With their attention on a small screen, it’s easy to miss the scale of the artwork and appreciate how the curator has arranged the space around it. Holding a phone steady can also be difficult for visitors with limited strength or dexterity, including some older adults.
 
-What’s missing from both experiences is the back-and-forth conversation between the visitor and museum guide. A visitor can ask, “Why is that figure facing the other way?” The guide can point to a detail in the painting, explain why it matters, and answer whatever the visitor asks next. That kind of exchange inspired GalleryGhost.
+What’s missing from both experiences is the back-and-forth conversation between the visitor and a human guide. A visitor can ask, “Why is that figure facing the other way?” The guide can point to a detail in the painting, explain why it matters, and answer whatever the visitor asks next. That kind of exchange inspired GalleryGhost.
 
 ## Proposed Solution
 
-GalleryGhost brings the narration of an audio guide and the visual cues of AR together in a personal museum guide on Snap’s Specs AR glasses. When a visitor approaches a supported exhibit, such as a painting or sculpture, the glasses recognise it automatically. A virtual guide appears beside the exhibit and starts telling its story.
+GalleryGhost brings the narration of an audio guide and the visual cues of AR together in a personal virtual museum guide on Snap’s Specs AR glasses. When a visitor looks towards a supported exhibit, such as a painting or sculpture, the glasses recognise the exhibit and a virtual guide appears beside the artwork to tell its story.
 
-Visitors can ask questions as they look around. If someone asks, “Why is that figure facing the other way?”, the guide can point to the figure and highlight a detail in the painting as it explains the answer. When the visitor moves on, the guide walks with them and takes its place beside the next exhibit, ready for the next question.
+Visitors can ask questions as they look around. If someone asks, “Why is that figure facing the other way?”, the virtual guide can point to the figure and highlight a detail in the painting as it explains the answer. When the visitor moves on, the guide walks with them and takes its place beside the next exhibit, ready for the next question.
 
-The idea is to bring back what feels personal about walking through a museum with a guide. Visitors can pause when something catches their eye, ask about it in their own words, and keep looking at the exhibit while the guide answers.
+The idea is to bring back what feels personal about walking through a museum with a human guide. Visitors can pause when something catches their eye, ask GalleryGhost about it in their own words, and keep looking at the exhibit as they listen.
 
 ## Technical Implementation
 
@@ -69,23 +69,23 @@ Selecting a question plays its bundled answer and shows the corresponding visual
 
 ## Limitations
 
-Snap’s automatic speech recognition (ASR) is only available on physical SPECS, so Lens Studio Preview can’t transcribe visitors’ questions live. For the hackathon demo, visitors can choose from two preset questions at each exhibit. Since the questions are fixed, I prerecorded the answers and bundled them with the Lens so the demo can run without a separate backend. The [intended live Q&A flow](#how-the-guide-answers-questions) still needs end-to-end testing on the glasses.
+Snap’s automatic speech recognition (ASR) module only runs on physical SPECS. As a compromise, the Lens Studio Preview demo lets visitors choose from two preset questions per exhibit. The [live Q&A flow](#how-the-guide-answers-questions) still needs to be tested on the glasses.
 
-Currently, all narration and Q&A audio in the demo is generated using OpenAI’s Ballad text-to-speech voice. To my ear, it sounds more natural than most text-to-speech voices, but it can still sound robotic at times. The goal of GalleryGhost is to make visitors feel like they have a personal museum guide beside them, it is importent to make the voice to sound as human as possible.
+All narration and Q&A recordings use OpenAI’s Ballad text-to-speech voice. Some lines still sound robotic, especially during Q&A. A natural, human-sounding voice matters because asking GalleryGhost a question should feel like talking to a museum guide.
 
 ## Challenges Faced
 
-Codex initially put the whole museum inside the Lens. When I opened the _Plane_ scene in Preview, I could see the gallery inside the glasses’ AR display, but the rest of the room was still an empty plane. Codex told me this couldn’t be changed. Looking at Lens Studio’s _Sunlit Room_ myself helped me figure out what to ask for: load the gallery as the Preview environment and use the Lens for the guide and its annotations.
+Early on, Codex built the whole museum inside the Lens. When I opened the _Plane_ scene, the gallery appeared inside the glasses’ AR display, but I could still see the empty plane around it. I wanted the gallery to fill the room, with the Lens adding the virtual guide and its annotations.
 
-I also expected to be able to ask the guide a question through my computer’s microphone. It was only after I tried it that I realised Snap’s speech recognition module needs physical glasses. For the demo, I added two questions at each exhibit so visitors could still choose one, hear the answer, and follow the guide’s gesture.
+Codex initially told me this couldn’t be changed. What made me question that was Lens Studio’s _Sunlit Room_, where the furniture was visible across the whole Preview window. Once I showed Codex the behaviour I was trying to reproduce, I was able to get the museum working as a custom Preview environment.
 
 ## What I Learnt
 
-I learnt my way around Lens Studio by building the tour. Getting the guide to walk up to a painting and start speaking when it arrived taught me how to connect scripts, animation, and audio in a scene.
+Building GalleryGhost taught me how scripts, animation, and audio fit together in Lens Studio. The tricky part was getting the timing right. If the narration started while the virtual guide was still walking, it would begin introducing the painting before it was in place. I had to make the narration wait until the guide reached the exhibit.
 
-Working with Codex through CLAD and the Lens Studio MCP also changed how I give a coding agent feedback. In the case of the museum environment, pointing Codex to _Sunlit Room_ and explaining what I saw there was more helpful than asking it to fix the same issue again.
+I also got more comfortable using Codex with CLAD and the Lens Studio MCP. When something looked wrong in Preview, I learnt to point out exactly what I could see, describe what I expected, and give Codex a small change to try. That made it easier to judge for myself whether a fix actually worked.
 
-I also learnt what to consider when designing for AR. The glasses have a limited field of view, and visitors can approach an exhibit from different angles. That affected where I placed the guide and how it pointed, so visitors could follow a gesture while keeping the artwork in view.
+One thing I learnt about designing for AR was how much placement depends on where the visitor stands. The glasses have a limited field of view, so placing the avatar beside a painting is only part of the job. Its gesture also needs to be clear from different angles, and visitors need to be able to see the detail it’s pointing to.
 
 ## What's next for GalleryGhost
 
