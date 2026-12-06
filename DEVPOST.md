@@ -10,7 +10,7 @@ I’ve always enjoyed visiting museums and learning about the history of a place
 
 Using an audio guide often starts with a hunt for a QR code to scan or a number to key in. Even after finding the right track, a visitor might hear a whole explanation of a figure in a painting and still wonder which figure the narrator meant. A human guide standing beside the visitor could simply point to the figure.
 
-Some AR-enabled exhibits ask museum-goers to download an app and hold up their phones to see the content. When visitors are standing in front of a painting, it feels a little strange to ask them to look at it through a phone. With their attention on a small screen, it’s easy to miss the scale of the artwork and appreciate how the curator has arranged the space around it. Holding a phone steady can also be difficult for visitors with limited strength or dexterity, including some older adults.
+Some AR-enabled exhibits ask museum-goers to download an app and hold up their phones to see the content. When visitors are standing in front of a painting, it feels a little strange to ask them to look at it through a phone. With their attention on a small screen, visitors may miss the true scale of the artwork and the chance to appreciate how the curator has arranged the space around it. Holding a phone steady can also be difficult for visitors with limited strength or dexterity, including some older adults.
 
 What’s missing from both experiences is the back-and-forth conversation between the visitor and a human guide. A visitor can ask, “Why is that figure facing the other way?” The guide can point to a detail in the painting, explain why it matters, and answer whatever the visitor asks next. That kind of exchange inspired GalleryGhost.
 

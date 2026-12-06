@@ -29,9 +29,9 @@ The project was saved with **Lens Studio 5.25.1**. The judging demo runs locally
 
 I’ve always enjoyed visiting museums and learning about the history of a place, the events that shaped it, or the animals that once lived there. One frustration, though, is how often the tools meant to help visitors understand an exhibit end up drawing their attention away from it.
 
-Using an audio guide often starts with a hunt for a QR code to scan or a number to key in. Even after finding the right track, a visitor might hear a whole explanation of a figure in a painting and still wonder which figure the narrator meant. A human guide standing beside the visitor could simply point to the figure.
+Using an audio guide can start with a hunt for [a QR code to scan or a number to key in](https://www.sfmoma.org/read/tune-in-at-sfmoma/). Even after finding the right track, a visitor might hear a whole explanation of a figure in a painting and still wonder which figure the narrator meant. A human guide standing beside the visitor could simply point to the figure.
 
-Some AR-enabled exhibits ask museum-goers to download an app and hold up their phones to see the content. When visitors are standing in front of a painting, it feels a little strange to ask them to look at it through a phone. With their attention on a small screen, visitors may miss the true scale of the artwork and the chance to appreciate how the curator has arranged the space around it. Holding a phone steady can also be difficult for visitors with limited strength or dexterity, including some older adults.
+Some exhibitions use phone apps to add an AR layer to the artwork. With [Hockney AR](https://reflexarc.co.uk/projects/david-hockney-ar), visitors could point their phone at a painting and watch it take shape on screen, stroke by stroke. While I can see the appeal of these kinds of AR systems, when visitors are standing in front of a painting, it feels a little strange to ask them to look at it through a phone. With their attention on a small screen, visitors may miss the true scale of the artwork and the chance to appreciate how the curator has arranged the space around it. Holding a phone steady can also be difficult for visitors with limited strength or dexterity, including some older adults.
 
 What’s missing from both experiences is the back-and-forth conversation between the visitor and a human guide. A visitor can ask, “Why is that figure facing the other way?” The guide can point to a detail in the painting, explain why it matters, and answer whatever the visitor asks next. That kind of exchange inspired GalleryGhost.
 
@@ -39,7 +39,11 @@ What’s missing from both experiences is the back-and-forth conversation betwee
 
 GalleryGhost brings the narration of an audio guide and the visual cues of AR together in a personal virtual museum guide on Snap’s Specs AR glasses. When a visitor looks towards a supported exhibit, such as a painting or sculpture, the glasses recognise the exhibit and a virtual guide appears beside the artwork to tell its story.
 
+![GalleryGhost standing beside The Scream and David](https://specs-hackathon-r2.wenkang.dev/galleryghost-standing-pair.png)
+
 Visitors can ask questions as they look around. If someone asks, “Why is that figure facing the other way?”, the virtual guide can point to the figure and highlight a detail in the painting as it explains the answer. When the visitor moves on, the guide walks with them and takes its place beside the next exhibit, ready for the next question.
+
+![GalleryGhost pointing out details in The Scream and Wheat Field with Cypresses](https://specs-hackathon-r2.wenkang.dev/galleryghost-pointing-pair.png)
 
 The idea is to bring back what feels personal about walking through a museum with a human guide. Visitors can pause when something catches their eye, ask GalleryGhost about it in their own words, and keep looking at the exhibit as they listen.
 
@@ -63,13 +67,15 @@ The Lens first checks whether it already has a recorded answer for the current e
 
 The intended backend uses retrieval-augmented generation (RAG) to find relevant material from curator-approved sources and use it to answer the visitor’s question. The prototype currently looks up a fixed set of facts and visual details by exhibit ID and supplies them to the language model. The backend returns a short answer and, where relevant, a predefined detail for the guide to point to. The Lens then requests a spoken version through the backend’s text-to-speech service. If the visitor has moved to another exhibit by the time the reply arrives, the Lens discards it.
 
+![Intended live Q&A flow on SPECS, from a visitor’s spoken question to the virtual guide’s response](https://specs-hackathon-r2.wenkang.dev/SPECS-ideal-qna.png)
+
 **Compromise for the hackathon demo.** Snap’s ASR module requires physical glasses and is unavailable in Lens Studio Preview. Speaking into the computer’s microphone therefore cannot produce the transcript that starts the live Q&A flow. To make the interaction usable in Preview, two selectable questions appear beside the guide at each exhibit when Q&A is enabled.
 
 Selecting a question plays its bundled answer and shows the corresponding visual cue. At _The Scream_, for example, visitors can select the question about the figure and see the guide point to its head and hands as the answer plays. All six question-and-answer interactions run locally without a backend or API key. The demo lets visitors experience the timing of the voice, gesture, and highlight, while open-ended spoken Q&A still needs an end-to-end test on physical SPECS.
 
 ## Limitations
 
-Snap’s automatic speech recognition (ASR) module only runs on physical SPECS. As a compromise, the Lens Studio Preview demo lets visitors choose from two preset questions per exhibit. The [live Q&A flow](#how-the-guide-answers-questions) still needs to be tested on the glasses.
+Snap’s automatic speech recognition (ASR) module only runs on physical SPECS. As a compromise, the Lens Studio Preview demo lets visitors choose from two preset questions per exhibit. The live Q&A flow still needs to be tested on the real glasses.
 
 All narration and Q&A recordings use OpenAI’s Ballad text-to-speech voice. Some lines still sound robotic, especially during Q&A. A natural, human-sounding voice matters because asking GalleryGhost a question should feel like talking to a museum guide.
 
