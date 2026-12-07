@@ -2,7 +2,7 @@
 
 ## Try GalleryGhost
 
-Follow the [setup instructions on GitHub](https://github.com/blushingchives/galleryghost/blob/main/README.md#run-the-museum-in-lens-studio-preview) to run GalleryGhost in Lens Studio Preview.
+Follow the [setup instructions on GitHub](https://github.com/blushingchives/galleryghost) to run GalleryGhost in Lens Studio Preview.
 
 ## Problem Statement
 
